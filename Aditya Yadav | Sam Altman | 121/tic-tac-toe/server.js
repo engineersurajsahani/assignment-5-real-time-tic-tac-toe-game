@@ -10,16 +10,28 @@ const Game = require('./models/Game');
 const app = express();
 const server = http.createServer(app);
 
-const io = new Server(server, {
-    cors: {
-        origin: '*',
-        methods: ['GET', 'POST']
-    }
-});
+const allowedOrigins = [
+    'https://tictactoe-adibuilds.netlify.app',
+    'http://localhost:4000',
+    'http://localhost:3000'
+];
 
-app.use(cors());
+app.use(cors({
+    origin: allowedOrigins,
+    methods: ['GET', 'POST'],
+    credentials: true
+}));
+
 app.use(express.json());
 app.use(express.static('public'));
+
+const io = new Server(server, {
+    cors: {
+        origin: allowedOrigins,
+        methods: ['GET', 'POST'],
+        credentials: true
+    }
+});
 
 const PORT = process.env.PORT || 4000;
 
@@ -68,13 +80,15 @@ function checkWinner() {
 }
 
 function checkDraw() {
-    return board.every((cell) => cell !== '');
+    return board.every(
+        (cell) => cell !== ''
+    );
 }
 
 function sendGameState(status) {
     io.emit('gameState', {
-        board: board,
-        status: status
+        board,
+        status
     });
 }
 
@@ -99,14 +113,16 @@ async function saveGame(winner, result) {
         const game = new Game({
             playerX: playerX.username,
             playerO: playerO.username,
-            winner: winner,
-            result: result,
+            winner,
+            result,
             board: [...board]
         });
 
         await game.save();
 
-        console.log('Game saved successfully');
+        console.log(
+            'Game saved successfully'
+        );
     } catch (error) {
         console.log(
             'Error saving game:',
@@ -122,6 +138,33 @@ function resetGameState() {
     gameOver = false;
 }
 
+app.get('/api/games', async (request, response) => {
+    try {
+        const games = await Game.find()
+            .sort({ playedAt: -1 })
+            .limit(20)
+            .lean();
+
+        response.status(200).json(games);
+    } catch (error) {
+        console.log(
+            'History error:',
+            error.message
+        );
+
+        response.status(500).json({
+            message:
+                'Unable to load game history'
+        });
+    }
+});
+
+app.get('/health', (request, response) => {
+    response.status(200).json({
+        status: 'ok'
+    });
+});
+
 io.on('connection', (socket) => {
     console.log(
         'Player connected:',
@@ -135,12 +178,14 @@ io.on('connection', (socket) => {
         }
 
         const symbol =
-            players.length === 0 ? 'X' : 'O';
+            players.length === 0
+                ? 'X'
+                : 'O';
 
         const player = {
             socketId: socket.id,
-            username: username,
-            symbol: symbol
+            username,
+            symbol
         };
 
         players.push(player);
@@ -156,7 +201,7 @@ io.on('connection', (socket) => {
 
         if (players.length === 1) {
             socket.emit('gameState', {
-                board: board,
+                board,
                 status:
                     'Waiting for another player...'
             });
@@ -187,7 +232,10 @@ io.on('connection', (socket) => {
             return;
         }
 
-        if (player.symbol !== currentPlayer) {
+        if (
+            player.symbol !==
+            currentPlayer
+        ) {
             socket.emit(
                 'invalidMove',
                 'It is not your turn.'
@@ -196,7 +244,9 @@ io.on('connection', (socket) => {
             return;
         }
 
-        const index = Number(data.index);
+        const index = Number(
+            data.index
+        );
 
         if (
             Number.isNaN(index) ||
@@ -215,9 +265,11 @@ io.on('connection', (socket) => {
             return;
         }
 
-        board[index] = player.symbol;
+        board[index] =
+            player.symbol;
 
-        const winner = checkWinner();
+        const winner =
+            checkWinner();
 
         if (winner) {
             gameOver = true;
@@ -231,7 +283,9 @@ io.on('connection', (socket) => {
                 'win'
             );
 
-            io.emit('gameFinished');
+            io.emit(
+                'gameFinished'
+            );
 
             return;
         }
@@ -248,7 +302,9 @@ io.on('connection', (socket) => {
                 'draw'
             );
 
-            io.emit('gameFinished');
+            io.emit(
+                'gameFinished'
+            );
 
             return;
         }
@@ -258,10 +314,12 @@ io.on('connection', (socket) => {
                 ? 'O'
                 : 'X';
 
-        const nextPlayer = players.find(
-            (item) =>
-                item.symbol === currentPlayer
-        );
+        const nextPlayer =
+            players.find(
+                (item) =>
+                    item.symbol ===
+                    currentPlayer
+            );
 
         sendGameState(
             `${nextPlayer.username}'s turn. Player ${currentPlayer}.`
@@ -286,10 +344,12 @@ io.on('connection', (socket) => {
             socket.id
         );
 
-        players = players.filter(
-            (player) =>
-                player.socketId !== socket.id
-        );
+        players =
+            players.filter(
+                (player) =>
+                    player.socketId !==
+                    socket.id
+            );
 
         resetGameState();
 
@@ -300,30 +360,10 @@ io.on('connection', (socket) => {
     });
 });
 
-app.get('/api/games', async (request, response) => {
-    try {
-        const games = await Game.find()
-            .sort({ playedAt: -1 })
-            .limit(20)
-            .lean();
-
-        response.status(200).json(games);
-    } catch (error) {
-        console.log(
-            'History error:',
-            error.message
-        );
-
-        response.status(500).json({
-            message:
-                'Unable to load game history'
-        });
-    }
-});
-
 app.get('/', (request, response) => {
     response.sendFile(
-        __dirname + '/public/index.html'
+        __dirname +
+        '/public/index.html'
     );
 });
 
