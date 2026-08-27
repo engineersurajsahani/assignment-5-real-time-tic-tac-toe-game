@@ -3,21 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Real-Time Tic Tac Toe</title>
+    <title>Tic Tac Toe</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="background"></div>
+    <button id="theme-toggle">Dark</button>
 
-    <button id="theme-toggle" class="theme-toggle">
-        Dark
-    </button>
+    <main class="container">
 
-    <div class="container">
-
-        <div id="login-screen">
-            <div class="logo">X O</div>
+        <section id="login-screen" class="glass-card">
+            <div class="logo">
+                <span>X</span>
+                <span>O</span>
+            </div>
 
             <h1>Tic Tac Toe</h1>
 
@@ -25,65 +24,84 @@
                 Real-time multiplayer game
             </p>
 
-            <h2>Enter your username</h2>
+            <label for="username">
+                Enter your username
+            </label>
 
             <input
                 type="text"
                 id="username"
-                placeholder="Enter username"
+                placeholder="Username"
                 maxlength="20"
+                autocomplete="off"
             >
 
-            <button id="join-btn" class="primary-btn">
+            <button id="join-btn">
                 Join Game
             </button>
 
             <p id="login-message"></p>
-        </div>
+        </section>
 
-        <div id="game-screen" class="hidden">
+        <section id="game-screen" class="game-layout hidden">
 
-            <div class="game-header">
-                <h1>Tic Tac Toe</h1>
-                <p id="player-info"></p>
-            </div>
+            <div class="glass-card game-card">
 
-            <div class="status-card">
-                <span class="status-dot"></span>
-                <p id="game-status">
+                <div class="game-header">
+                    <div>
+                        <h1>Tic Tac Toe</h1>
+                        <p id="player-info">
+                            You are Player
+                        </p>
+                    </div>
+
+                    <button id="reset-btn">
+                        Reset Game
+                    </button>
+                </div>
+
+                <div id="game-status" class="game-status">
                     Waiting for another player...
-                </p>
+                </div>
+
+                <div class="board">
+                    <button class="cell" data-index="0"></button>
+                    <button class="cell" data-index="1"></button>
+                    <button class="cell" data-index="2"></button>
+                    <button class="cell" data-index="3"></button>
+                    <button class="cell" data-index="4"></button>
+                    <button class="cell" data-index="5"></button>
+                    <button class="cell" data-index="6"></button>
+                    <button class="cell" data-index="7"></button>
+                    <button class="cell" data-index="8"></button>
+                </div>
+
             </div>
 
-            <div id="board">
-                <button class="cell" data-index="0"></button>
-                <button class="cell" data-index="1"></button>
-                <button class="cell" data-index="2"></button>
-                <button class="cell" data-index="3"></button>
-                <button class="cell" data-index="4"></button>
-                <button class="cell" data-index="5"></button>
-                <button class="cell" data-index="6"></button>
-                <button class="cell" data-index="7"></button>
-                <button class="cell" data-index="8"></button>
-            </div>
+            <div class="glass-card history-card">
 
-            <button id="reset-btn" class="primary-btn">
-                Reset Game
-            </button>
+                <div class="history-header">
+                    <h2>Game History</h2>
 
-            <div class="history-section">
-                <h2>Game History</h2>
+                    <button
+                        id="refresh-history"
+                        type="button"
+                    >
+                        Refresh
+                    </button>
+                </div>
 
                 <div id="game-history">
                     <p>No games played yet.</p>
                 </div>
+
             </div>
 
-        </div>
+        </section>
 
-    </div>
+    </main>
 
-    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
     <script src="script.js"></script>
 
 </body>
