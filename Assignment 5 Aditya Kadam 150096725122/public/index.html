@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tic Tac Toe - Real-Time Multiplayer</title>
+  <title>Gridlock // Real-Time Tic Tac Toe</title>
   <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
   <div class="container">
     <!-- Header -->
     <header class="header">
-      <h1>🎮 Tic Tac Toe</h1>
-      <p class="subtitle">Real-Time Multiplayer Game</p>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> LIVE MATCHMAKING</div>
+      <h1>Gridlock<span>//</span></h1>
+      <p class="subtitle">Real-time tic tac toe for two sharp minds.</p>
     </header>
 
     <!-- Connection Status -->
@@ -24,12 +25,13 @@
     <!-- Login Section -->
     <section id="login-section" class="section login-section">
       <div class="login-card">
-        <h2>Enter the Game</h2>
+        <p class="section-kicker">01 / PLAYER ID</p>
+        <h2>Claim your square.</h2>
         <div class="form-group">
           <label for="username">Username</label>
           <input type="text" id="username" placeholder="Enter your username" maxlength="15" autocomplete="off">
         </div>
-        <button id="login-btn" class="btn btn-primary">Join Game</button>
+        <button id="login-btn" class="btn btn-primary">Join match <span aria-hidden="true">→</span></button>
         <div id="login-error" class="error-message"></div>
       </div>
     </section>
@@ -50,7 +52,7 @@
       </div>
 
       <!-- Turn Indicator -->
-      <div id="turn-indicator" class="turn-indicator">
+      <div id="turn-indicator" class="turn-indicator" aria-live="polite">
         <span class="turn-text">Waiting for opponent...</span>
       </div>
 
@@ -74,18 +76,21 @@
 
       <!-- Active Players Count -->
       <div class="players-count">
-        <span>👥 Active Players: <strong id="active-count">0</strong>/2</span>
+        <span><span class="live-dot"></span> Active players <strong id="active-count">0</strong>/2</span>
       </div>
 
       <!-- Reset Button -->
-      <button id="reset-btn" class="btn btn-secondary">Reset Game</button>
+      <button id="reset-btn" class="btn btn-secondary"><span aria-hidden="true">↻</span> Reset match</button>
     </section>
 
     <!-- Game History Section -->
     <section id="history-section" class="section history-section">
       <div class="history-header">
-        <h3>📊 Game History</h3>
-        <button id="refresh-history" class="btn btn-small">Refresh</button>
+        <div>
+          <p class="section-kicker">02 / RECENT MATCHES</p>
+          <h3>Game history</h3>
+        </div>
+        <button id="refresh-history" class="btn btn-small"><span aria-hidden="true">↻</span> Refresh</button>
       </div>
       <div id="game-history" class="history-list">
         <p class="no-data">No games played yet</p>
@@ -96,11 +101,11 @@
     <div id="winner-modal" class="modal hidden">
       <div class="modal-content">
         <div class="winner-animation">
-          <span class="winner-icon">🏆</span>
+          <span class="winner-icon">//</span>
         </div>
         <h2 id="modal-title">Winner!</h2>
         <p id="modal-message"></p>
-        <button id="modal-close" class="btn btn-primary">Play Again</button>
+        <button id="modal-close" class="btn btn-primary">Play again <span aria-hidden="true">→</span></button>
       </div>
     </div>
   </div>
