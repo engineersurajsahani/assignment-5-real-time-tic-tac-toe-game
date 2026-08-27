@@ -1,5 +1,7 @@
-const socket = io('https://tic-tac-toe.onrender.com');
-
+const socket = io('https://tic-tac-toe.onrender.com', {
+    path: '/socket.io/',
+    transports: ['polling', 'websocket']
+});
 const loginScreen =
     document.getElementById('login-screen');
 
