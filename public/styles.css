@@ -1,0 +1,329 @@
+:root {
+    --text-primary: #1a1a24;
+    --text-secondary: #333344;
+    --accent-color: #2b3a67;
+    --accent-hover: #1f2a4a;
+    --x-color: #d32f2f;
+    --o-color: #1976d2;
+    --danger: #c62828;
+    --success: #2e7d32;
+    --ink-color: #0c0c16;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Caveat', cursive;
+    background-image: url('paper-texture.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: var(--ink-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    font-size: 1.2rem;
+}
+
+/* Utilities */
+.hidden { display: none !important; }
+.text-center { text-align: center; }
+
+/* The paper panels don't need glassmorphism anymore, we can just use slight shading or nothing */
+.glass-panel {
+    background: transparent;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+    z-index: 10;
+}
+
+/* Modals */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(2px);
+}
+.modal.active {
+    display: flex;
+    animation: fadeIn 0.3s ease-out;
+}
+.modal-content {
+    padding: 40px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    transform: scale(0.9);
+    animation: scaleUp 0.3s forwards ease-out;
+    background-image: url('paper-texture.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 4px;
+    box-shadow: 2px 5px 15px rgba(0,0,0,0.5);
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scaleUp { to { transform: scale(1); } }
+
+.modal-content h1 {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: var(--ink-color);
+    transform: rotate(-2deg);
+}
+.modal-content p {
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+    font-size: 1.5rem;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+.input-group input {
+    width: 100%;
+    padding: 10px 20px;
+    border-radius: 0;
+    border: none;
+    border-bottom: 2px dashed var(--ink-color);
+    background: transparent;
+    color: var(--ink-color);
+    font-size: 1.5rem;
+    font-family: 'Caveat', cursive;
+    outline: none;
+    transition: all 0.2s;
+}
+.input-group input:focus {
+    border-bottom: 2px solid var(--accent-color);
+}
+.input-group input::placeholder {
+    color: rgba(0,0,0,0.3);
+}
+
+.btn {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid var(--ink-color);
+    background: transparent;
+    border-radius: 4px;
+    font-size: 1.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Caveat', cursive;
+    color: var(--ink-color);
+    text-transform: uppercase;
+    transform: rotate(1deg);
+}
+.btn:hover {
+    background: rgba(0,0,0,0.05);
+    transform: rotate(-1deg) scale(1.05);
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+}
+.btn:active {
+    transform: scale(0.95);
+}
+
+.error-text {
+    color: var(--danger) !important;
+    font-size: 1.2rem;
+    margin-top: 10px;
+    min-height: 20px;
+    font-weight: bold;
+}
+
+/* Game Area */
+.game-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.game-header h2 {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 3rem;
+    margin-bottom: 10px;
+    color: var(--ink-color);
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    transform: rotate(-1deg);
+}
+.status-bar {
+    display: flex;
+    gap: 15px;
+}
+.status-badge, .players-badge {
+    font-family: 'Caveat', cursive;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--ink-color);
+    border: 1px dashed var(--ink-color);
+    padding: 2px 10px;
+    transform: rotate(2deg);
+}
+
+/* Players Info */
+.players-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.player-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    width: 40%;
+    transition: transform 0.3s;
+    border: 2px solid transparent;
+}
+.player-card.active-turn {
+    border: 2px dashed var(--ink-color);
+    transform: scale(1.1) rotate(-2deg);
+}
+.player-card .symbol {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 3rem;
+    margin-bottom: -10px;
+}
+#player-x-card .symbol { color: var(--x-color); }
+#player-o-card .symbol { color: var(--o-color); }
+
+.player-card .name {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.vs {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 2rem;
+    color: var(--ink-color);
+}
+
+.turn-indicator {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+.turn-indicator .highlight {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 2.2rem;
+}
+.turn-indicator .highlight.x-turn { color: var(--x-color); }
+.turn-indicator .highlight.o-turn { color: var(--o-color); }
+
+/* Board */
+.board-container {
+    position: relative;
+    padding: 20px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    width: 100%;
+    height: 100%;
+    /* We will use borders on cells to make the grid like a drawn tic tac toe board */
+}
+
+.board.disabled {
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 6rem;
+    cursor: pointer;
+    color: transparent;
+    transition: color 0.2s, transform 0.1s;
+}
+
+/* Hand-drawn style borders for the grid */
+.cell[data-index="0"], .cell[data-index="1"], .cell[data-index="2"] {
+    border-bottom: 4px solid var(--ink-color);
+    border-bottom-left-radius: 5px 10px;
+}
+.cell[data-index="3"], .cell[data-index="4"], .cell[data-index="5"] {
+    border-bottom: 5px solid var(--ink-color);
+    border-bottom-right-radius: 10px 5px;
+}
+.cell[data-index="0"], .cell[data-index="3"], .cell[data-index="6"] {
+    border-right: 4px solid var(--ink-color);
+    border-top-right-radius: 5px 15px;
+}
+.cell[data-index="1"], .cell[data-index="4"], .cell[data-index="7"] {
+    border-right: 5px solid var(--ink-color);
+    border-bottom-right-radius: 15px 5px;
+}
+
+.cell:hover {
+    background: rgba(0,0,0,0.03);
+}
+.cell.x { 
+    color: var(--x-color); 
+    animation: draw 0.3s ease-in-out;
+}
+.cell.o { 
+    color: var(--o-color); 
+    animation: draw 0.3s ease-in-out;
+}
+
+@keyframes draw {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.board-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(255,255,255,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+    transition: opacity 0.3s;
+}
+.board-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+.board-overlay p {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 2rem;
+    color: var(--ink-color);
+    transform: rotate(-3deg);
+}
+
+@media (max-width: 480px) {
+    .cell {
+        font-size: 4rem;
+    }
+}

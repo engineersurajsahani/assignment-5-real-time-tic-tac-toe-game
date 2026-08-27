@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Tic Tac Toe</title>
+    <!-- Modern font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Caveat:wght@400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Elements removed for paper theme -->
+
+
+    <main class="app-container">
+        <!-- Login Modal -->
+        <div id="login-modal" class="modal active">
+            <div class="modal-content glass-panel">
+                <h1>Join the Game 🎮</h1>
+                <p>Enter your username to connect.</p>
+                <div class="input-group">
+                    <input type="text" id="username-input" placeholder="AwesomePlayer1" autocomplete="off" />
+                </div>
+                <button id="login-btn" class="btn primary-btn">Join Match</button>
+                <p id="login-error" class="error-text"></p>
+            </div>
+        </div>
+
+        <!-- Game Area (Initially Hidden) -->
+        <div id="game-area" class="hidden">
+            <header class="game-header">
+                <h2>Real-Time Tic Tac Toe</h2>
+                <div class="status-bar">
+                    <span id="connection-status" class="status-badge connecting">Connecting...</span>
+                    <span id="players-count" class="players-badge">Players: 0/2</span>
+                </div>
+            </header>
+
+            <div class="players-info">
+                <div class="player-card" id="player-x-card">
+                    <span class="symbol">X</span>
+                    <span class="name" id="player-x-name">Waiting...</span>
+                </div>
+                <div class="vs">VS</div>
+                <div class="player-card" id="player-o-card">
+                    <span class="symbol">O</span>
+                    <span class="name" id="player-o-name">Waiting...</span>
+                </div>
+            </div>
+
+            <div class="turn-indicator hidden" id="turn-indicator">
+                It's <span id="current-turn-symbol" class="highlight">X</span>'s Turn
+            </div>
+
+            <div class="board-container glass-panel">
+                <div id="board" class="board disabled">
+                    <div class="cell" data-index="0"></div>
+                    <div class="cell" data-index="1"></div>
+                    <div class="cell" data-index="2"></div>
+                    <div class="cell" data-index="3"></div>
+                    <div class="cell" data-index="4"></div>
+                    <div class="cell" data-index="5"></div>
+                    <div class="cell" data-index="6"></div>
+                    <div class="cell" data-index="7"></div>
+                    <div class="cell" data-index="8"></div>
+                </div>
+                <div id="board-overlay" class="board-overlay">
+                    <p id="overlay-text">Waiting for Player 2...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Modal -->
+        <div id="game-over-modal" class="modal">
+            <div class="modal-content glass-panel text-center">
+                <h1 id="winner-announcement">🎉 Player X Wins!</h1>
+                <button id="reset-btn" class="btn primary-btn">Play Again</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Socket.io client script -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
