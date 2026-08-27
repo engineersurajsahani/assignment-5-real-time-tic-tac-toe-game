@@ -2,6 +2,8 @@
 
 A sleek, fast-paced, real-time 1v1 multiplayer Tic Tac Toe game powered by **Node.js**, **Express**, **Socket.IO**, and **Supabase**.
 
+🔗 **Live Demo**: [https://assignment-5-real-time-tic-tac-toe-game-t5cq.onrender.com](https://assignment-5-real-time-tic-tac-toe-game-t5cq.onrender.com)
+
 ---
 
 ## ✨ Features
@@ -19,6 +21,7 @@ A sleek, fast-paced, real-time 1v1 multiplayer Tic Tac Toe game powered by **Nod
 - **Frontend**: HTML5, CSS3, Vanilla JavaScript, Socket.IO Client
 - **Backend**: Node.js, Express.js, Socket.IO
 - **Database**: Supabase (PostgreSQL)
+- **Deployment**: Render
 - **Environment Management**: `dotenv`
 
 ---
@@ -96,13 +99,13 @@ create table games (
   npm start
   ```
 
-Open your browser and visit `http://localhost:3000` to start playing!
+Open your browser and visit `http://localhost:3000` or play live on [Render](https://assignment-5-real-time-tic-tac-toe-game-t5cq.onrender.com).
 
 ---
 
 ## 🎯 How to Play
 
-1. Open two browser tabs or windows at `http://localhost:3000`.
+1. Open two browser tabs or windows at `http://localhost:3000` (or share the live Render link with a friend).
 2. Enter a unique username in each tab and click **Join Game**.
 3. **Player 1** is assigned **X** (first turn) and **Player 2** is assigned **O**.
 4. Take turns clicking on the 3x3 grid.
