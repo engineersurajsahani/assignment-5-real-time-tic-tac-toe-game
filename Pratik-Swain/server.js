@@ -42,7 +42,7 @@ function emitGame(roomId) {
 }
 
 io.on('connection', (socket) => {
-	socket.on('create_room', ({ name, roomId } = {}, callback = () => {}) => {
+	socket.on('create_room', ({ name, roomId } = {}, callback = () => { }) => {
 		const id = String(roomId || Math.random().toString(36).slice(2, 8)).toUpperCase();
 		if (rooms.has(id)) return callback({ error: 'That room already exists.' });
 		const game = createGame(id);
@@ -53,7 +53,7 @@ io.on('connection', (socket) => {
 		emitGame(id);
 	});
 
-	socket.on('join_room', ({ name, roomId } = {}, callback = () => {}) => {
+	socket.on('join_room', ({ name, roomId } = {}, callback = () => { }) => {
 		const id = String(roomId || '').trim().toUpperCase();
 		const game = rooms.get(id);
 		if (!game) return callback({ error: 'Room not found. Check the room code.' });
@@ -65,7 +65,7 @@ io.on('connection', (socket) => {
 		emitGame(id);
 	});
 
-	socket.on('make_move', ({ roomId, index } = {}, callback = () => {}) => {
+	socket.on('make_move', ({ roomId, index } = {}, callback = () => { }) => {
 		const game = rooms.get(String(roomId || '').toUpperCase());
 		const player = game?.players.find(({ id }) => id === socket.id);
 		if (!game || !player) return callback({ error: 'Join a room before playing.' });
@@ -84,7 +84,7 @@ io.on('connection', (socket) => {
 		emitGame(game.roomId);
 	});
 
-	socket.on('restart_game', ({ roomId } = {}, callback = () => {}) => {
+	socket.on('restart_game', ({ roomId } = {}, callback = () => { }) => {
 		const game = rooms.get(String(roomId || '').toUpperCase());
 		if (!game || !game.players.some(({ id }) => id === socket.id)) return callback({ error: 'Room not found.' });
 		game.board = Array(9).fill(null);
