@@ -1,5 +1,7 @@
 # 🎮 Real-Time Multiplayer Tic Tac Toe
 
+https://assignment-5-real-time-tic-tac-toe-game.onrender.com/
+
 A real-time, two-player Tic Tac Toe game built with **Node.js**, **Express**, and **Socket.io**, with completed games persisted to **Firebase Firestore**.
 
 Both browsers stay perfectly in sync over WebSockets — every move, every win, and every reset is broadcast by the server, which holds the single authoritative copy of the game state.
