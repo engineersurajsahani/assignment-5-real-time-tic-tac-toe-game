@@ -2,7 +2,7 @@
   <h1>🎮 Real-Time Tic-Tac-Toe</h1>
   <p>A multiplayer Tic-Tac-Toe game built with Node.js, Express, Socket.io, and Supabase.</p>
 
-  [![Live Demo](https://img.shields.io/badge/Live_Demo-Play_Now-00b8ff?style=for-the-badge&logo=netlify)](https://itm-real-time-tic-tac-toe-game.netlify.app/)
+  [![Live Demo](https://img.shields.io/badge/Live_Demo-Play_Now-00b8ff?style=for-the-badge&logo=render)](https://assignment-5-real-time-tic-tac-toe-game-owud.onrender.com)
 </div>
 
 <br />
