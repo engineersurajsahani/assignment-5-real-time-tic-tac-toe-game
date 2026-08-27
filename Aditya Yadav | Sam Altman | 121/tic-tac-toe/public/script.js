@@ -1,4 +1,4 @@
-const socket = io();
+const socket = io('https://tic-tac-toe.onrender.com');
 
 const loginScreen =
     document.getElementById('login-screen');
@@ -172,7 +172,7 @@ socket.on(
     () => {
         setTimeout(
             loadGameHistory,
-            300
+            500
         );
     }
 );
@@ -202,7 +202,9 @@ socket.on(
 async function loadGameHistory() {
     try {
         const response =
-            await fetch('/api/games');
+            await fetch(
+                'https://tic-tac-toe.onrender.com/api/games'
+            );
 
         if (!response.ok) {
             throw new Error(
