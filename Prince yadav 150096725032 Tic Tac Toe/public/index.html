@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Real-Time Tic Tac Toe</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+  
+        <header>
+            <h1>🎮 Tic Tac Toe</h1>
+            <p>Real-Time Multiplayer Game</p>
+
+            <div class="connection">
+                <span id="connection-dot"></span>
+                <span id="connection-status">Connecting...</span>
+            </div>
+        </header>
+
+
+       
+        <section id="login-section" class="card">
+
+            <h2>Join the Game</h2>
+
+            <p class="subtitle">
+                Enter your username to play
+            </p>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter username"
+                maxlength="20"
+                autocomplete="off"
+            >
+
+            <button id="login-btn">
+                Join Game
+            </button>
+
+            <p id="login-message" class="message"></p>
+
+        </section>
+
+
+        
+        <section id="game-section" class="card" style="display: none;">
+
+            
+            <div class="players-info">
+
+                <div class="player">
+                    <span class="label">Player X</span>
+                    <span id="player-x">Waiting...</span>
+                </div>
+
+                <div class="vs">
+                    VS
+                </div>
+
+                <div class="player">
+                    <span class="label">Player O</span>
+                    <span id="player-o">Waiting...</span>
+                </div>
+
+            </div>
+
+
+        
+            <p id="active-players">
+                Active Players: 0/2
+            </p>
+
+
+            <div id="my-player">
+                You are:
+                <strong id="my-symbol">-</strong>
+            </div>
+
+
+            
+            <div id="turn">
+                Waiting for another player...
+            </div>
+
+
+            
+            <div id="board">
+
+                <button class="cell" data-index="0"></button>
+                <button class="cell" data-index="1"></button>
+                <button class="cell" data-index="2"></button>
+
+                <button class="cell" data-index="3"></button>
+                <button class="cell" data-index="4"></button>
+                <button class="cell" data-index="5"></button>
+
+                <button class="cell" data-index="6"></button>
+                <button class="cell" data-index="7"></button>
+                <button class="cell" data-index="8"></button>
+
+            </div>
+
+
+            
+            <div id="game-message"></div>
+
+
+       
+            <button id="reset-btn">
+                🔄 Reset Game
+            </button>
+
+        </section>
+
+    </div>
+
+
+   
+    <script src="/socket.io/socket.io.js"></script>
+
+   
+    <script src="script.js"></script>
+
+</body>
+</html>
