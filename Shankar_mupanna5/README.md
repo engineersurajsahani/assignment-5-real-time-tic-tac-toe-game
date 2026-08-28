@@ -155,19 +155,3 @@ Returns up to 20 most recent game history records, sorted newest first.
 ```
 
 ---
-
-## 🖼️ Screenshots Placeholder
-
-- **Login Screen**: Minimalist glass card with username input & validation.
-- **Waiting Room**: Animated pulse loader showing assigned symbol.
-- **Game Screen**: Real-time 3x3 interactive neon grid board.
-- **Winner Modal**: Animated modal overlay with countdown bar.
-
----
-
-## 🚀 Deployment Instructions Placeholder
-
-To deploy on platforms like Render, Railway, or Heroku:
-1. Set Environment Variables (`PORT`, `MONGODB_URI`).
-2. Build command: `npm install`
-3. Start command: `node server.js`
