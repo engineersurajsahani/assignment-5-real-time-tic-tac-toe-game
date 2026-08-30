@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gridlock | Real-time Tic Tac Toe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+    <div class="grain"></div>
+    <main class="shell">
+        <header class="topbar"><a class="brand" href="#"><span class="brand-mark">+</span> GRIDLOCK</a><span
+                class="live-label"><i></i> LIVE ROOMS</span></header>
+        <section id="auth-view" class="view auth-view">
+            <div class="intro">
+                <p class="eyebrow">REAL-TIME ARENA / 001</p>
+                <h1>Make your<br><em>move.</em></h1>
+                <p class="intro-copy">A quiet board. A loud victory.<br>Play someone, anywhere.</p>
+            </div>
+            <form id="auth-form" class="auth-panel">
+                <div class="mode-switch"><button type="button" class="mode active" data-mode="login">Sign
+                        in</button><button type="button" class="mode" data-mode="register">Create account</button></div>
+                <label>Username<input id="username" name="username" autocomplete="username"
+                        placeholder="e.g. player_one" required></label>
+                <label>Password<input id="password" name="password" type="password" autocomplete="current-password"
+                        placeholder="6+ characters" required></label>
+                <button class="primary-btn" type="submit"><span id="auth-submit-text">Enter the
+                        arena</span><span>↗</span></button>
+                <p id="auth-message" class="form-message"></p>
+            </form>
+        </section>
+        <section id="lobby-view" class="view hidden">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">WELCOME BACK / <span id="user-name"></span></p>
+                    <h2>Choose your<br><em>arena.</em></h2>
+                </div><button id="logout-btn" class="text-btn">Sign out <span>↗</span></button>
+            </div>
+            <div class="lobby-grid">
+                <div class="create-panel">
+                    <p class="eyebrow">START A NEW GAME</p>
+                    <h3>Open a room<br>for a challenger.</h3><button id="create-room" class="primary-btn">Create room
+                        <span>+</span></button>
+                </div>
+                <div class="rooms-panel">
+                    <div class="panel-title"><span>OPEN ROOMS</span><span id="room-count">0 ROOMS</span></div>
+                    <div id="rooms-list" class="rooms-list">
+                        <p class="empty">No open rooms yet.<br>Be the first to make a move.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="game-view" class="view hidden">
+            <div class="game-head">
+                <div>
+                    <p class="eyebrow">ROOM <span id="room-id"></span></p>
+                    <h2 id="game-title">Waiting for challenger<span class="blink">_</span></h2>
+                </div><button id="leave-room" class="text-btn">Leave room <span>↗</span></button>
+            </div>
+            <div class="game-layout">
+                <aside class="players">
+                    <div class="player-card active" id="player-x"><span class="symbol x">X</span>
+                        <div><strong id="player-x-name">You</strong><small>PLAYER ONE</small></div>
+                    </div>
+                    <div class="versus">VS</div>
+                    <div class="player-card" id="player-o"><span class="symbol o">O</span>
+                        <div><strong id="player-o-name">Waiting...</strong><small>PLAYER TWO</small></div>
+                    </div>
+                    <div class="status-box"><span class="status-dot"></span><span
+                            id="connection-status">Connecting</span></div>
+                </aside>
+                <div class="board-wrap">
+                    <div id="turn-label" class="turn-label">Waiting for another player</div>
+                    <div id="board" class="board"></div><button id="reset-game" class="secondary-btn hidden">Play again
+                        <span>↗</span></button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+</body>
+
+</html>
