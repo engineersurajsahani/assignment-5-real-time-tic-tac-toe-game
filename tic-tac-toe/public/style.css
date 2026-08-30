@@ -1,0 +1,341 @@
+/* ============================================================
+   style.css — Tic Tac Toe · Minimal Black & White
+   ============================================================ */
+
+/* ── RESET & BASE ──────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #fff;
+  color: #111;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── STATUS BAR ────────────────────────────────────────── */
+.status-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: #fafafa;
+  border-bottom: 1px solid #e5e5e5;
+  font-size: 0.82rem;
+  color: #666;
+}
+
+.status-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.status-dot.connected    { background: #22c55e; }
+.status-dot.disconnected { background: #ef4444; }
+
+.spacer { flex: 1; }
+
+#player-count { color: #999; }
+
+/* ── CONTAINER ─────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: 460px;
+  padding: 32px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.title {
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #111;
+}
+
+.subtitle {
+  text-align: center;
+  color: #999;
+  margin-top: -16px;
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* ── CARD ──────────────────────────────────────────────── */
+.card {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.card h2 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #111;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ── HIDDEN UTILITY ────────────────────────────────────── */
+.hidden { display: none !important; }
+
+/* ── LOGIN FORM ────────────────────────────────────────── */
+#login-form {
+  display: flex;
+  gap: 10px;
+}
+
+#username-input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #d4d4d4;
+  border-radius: 6px;
+  background: #fff;
+  color: #111;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color .2s;
+}
+#username-input::placeholder { color: #bbb; }
+#username-input:focus { border-color: #111; }
+
+.btn {
+  padding: 10px 24px;
+  border: 1px solid #111;
+  border-radius: 6px;
+  background: #111;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.btn:hover  { background: #333; }
+.btn:active { background: #000; }
+
+.error-msg {
+  margin-top: 10px;
+  color: #dc2626;
+  font-size: 0.82rem;
+  min-height: 1.2em;
+}
+
+/* ── PLAYERS STRIP ─────────────────────────────────────── */
+.players-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.player-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  transition: border-color .2s;
+}
+
+.player-badge.active-turn {
+  border-color: #111;
+  background: #f5f5f5;
+}
+
+.symbol {
+  font-weight: 800;
+  font-size: 1rem;
+}
+.symbol.x { color: #111; }
+.symbol.o { color: #111; }
+
+.player-badge .name {
+  color: #333;
+  font-weight: 500;
+}
+
+.turn-indicator {
+  font-size: 0.8rem;
+  color: #999;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* ── BOARD ─────────────────────────────────────────────── */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  max-width: 330px;
+  margin: 0 auto;
+  border: 2px solid #111;
+}
+
+/*
+ * FIXED CELL SIZING — cells use aspect-ratio: 1 so they are
+ * always perfect squares. Width comes from the grid (1fr each),
+ * height is locked to match. Content never changes the size.
+ */
+.cell {
+  aspect-ratio: 1;
+  width: 100%;
+  border: 1px solid #d4d4d4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  background: #fff;
+  color: #111;
+  transition: background .1s;
+  /* prevent content from affecting size */
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+}
+
+.cell:hover {
+  background: #f5f5f5;
+}
+
+.cell.taken {
+  cursor: default;
+}
+
+.cell.x { color: #111; }
+.cell.o { color: #111; }
+
+/* Subtle pop animation when a symbol is placed */
+.cell.pop {
+  animation: pop .25s ease;
+}
+@keyframes pop {
+  0%   { transform: scale(0.7); }
+  60%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* Winning cell highlight — simple bold border */
+.cell.win-cell {
+  background: #111;
+  color: #fff;
+  animation: none;
+}
+
+/* ── MODAL ─────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fadeIn .2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  padding: 36px 40px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .15);
+  animation: slideUp .3s ease;
+  max-width: 340px;
+  width: 90%;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.modal h2 {
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.modal p {
+  font-size: 0.95rem;
+  margin-bottom: 24px;
+  color: #666;
+}
+
+/* ── HISTORY LIST ──────────────────────────────────────── */
+.history-list {
+  max-height: 240px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  font-size: 0.82rem;
+}
+
+.history-item .players {
+  font-weight: 600;
+  color: #111;
+}
+
+.history-item .result {
+  font-weight: 700;
+  color: #111;
+}
+.history-item .result.draw {
+  color: #999;
+}
+
+.history-item .date {
+  color: #999;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.muted { color: #999; font-size: 0.82rem; }
+
+/* ── SCROLLBAR ─────────────────────────────────────────── */
+.history-list::-webkit-scrollbar { width: 4px; }
+.history-list::-webkit-scrollbar-track { background: transparent; }
+.history-list::-webkit-scrollbar-thumb { background: #ddd; border-radius: 2px; }
+
+/* ── RESPONSIVE ────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .container { padding: 20px 10px 32px; }
+  .title { font-size: 1.3rem; }
+  .cell  { font-size: 1.8rem; }
+  .modal { padding: 28px 20px; }
+  .players-strip { flex-wrap: wrap; justify-content: center; }
+}
