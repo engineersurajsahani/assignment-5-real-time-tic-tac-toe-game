@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Real-Time Tic Tac Toe</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="app">
+
+    <p id="activePlayers" class="active-players-text">Active players: 0/2</p>
+
+    <section id="loginScreen" class="screen">
+      <h1>Real-Time Tic Tac Toe</h1>
+      <p class="subtitle">Enter a username to join the game</p>
+      <form id="loginForm">
+        <input
+          type="text"
+          id="usernameInput"
+          placeholder="Enter your username"
+          autocomplete="off"
+          maxlength="20"
+          required
+        />
+        <button type="submit">Join Game</button>
+      </form>
+      <p id="loginError" class="error-text"></p>
+    </section>
+
+    <section id="waitingScreen" class="screen hidden">
+      <h2>You're in, <span id="waitingUsername"></span>!</h2>
+      <p>You are playing as <span id="waitingSymbol" class="symbol-badge"></span></p>
+      <p class="waiting-text">Waiting for another player to join...</p>
+    </section>
+
+    <section id="gameScreen" class="screen hidden">
+      <div class="game-header">
+        <div class="player-tag" id="playerXTag">
+          <span class="symbol x-color">❌</span>
+          <span class="player-name" id="playerXName">—</span>
+        </div>
+        <div class="turn-indicator" id="turnIndicator">—</div>
+        <div class="player-tag" id="playerOTag">
+          <span class="symbol o-color">⭕</span>
+          <span class="player-name" id="playerOName">—</span>
+        </div>
+      </div>
+
+      <div class="board" id="board">
+        <div class="cell" data-index="0"></div>
+        <div class="cell" data-index="1"></div>
+        <div class="cell" data-index="2"></div>
+        <div class="cell" data-index="3"></div>
+        <div class="cell" data-index="4"></div>
+        <div class="cell" data-index="5"></div>
+        <div class="cell" data-index="6"></div>
+        <div class="cell" data-index="7"></div>
+        <div class="cell" data-index="8"></div>
+      </div>
+
+      <p class="you-are">You are: <span id="youAreSymbol" class="symbol-badge"></span></p>
+    </section>
+
+    <section class="history-section">
+      <h3>Recent Games</h3>
+      <div id="historyList" class="history-list">
+        <p class="muted">No games played yet.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="winnerModal" class="modal-overlay hidden">
+    <div class="modal">
+      <h2 id="modalTitle">Game Over</h2>
+      <p id="modalMessage"></p>
+      <p class="modal-note">Reconnecting to login screen shortly...</p>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
