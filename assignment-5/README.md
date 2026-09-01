@@ -1,6 +1,8 @@
-Rishi Thakker
-150096725068
+Name: Rishi Thakker
+Roll No.: 150096725068
 Cohort: Sam Altman
+
+Deployed Link : https://assignment-5-real-time-tic-tac-toe-game-pn25.onrender.com/
 
 # Real-Time Tic Tac Toe
 
