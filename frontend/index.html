@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XO TO — Real-Time Multiplayer Tic Tac Toe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="dark">
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-badge">
+          <span class="logo-cell x">X</span>
+          <span class="logo-cell o">O</span>
+          <span class="logo-cell o">T</span>
+          <span class="logo-cell x">O</span>
+        </div>
+        <h1>XO TO</h1>
+        <span class="room-pill hidden" id="header-room-pill">ROOM: <strong id="header-room-code">--</strong></span>
+      </div>
+      <div class="header-status">
+        <button id="theme-toggle-btn" class="theme-toggle-btn" title="Toggle Light/Dark Theme">
+          <span id="theme-icon">☀️</span> <span id="theme-text">Light</span>
+        </button>
+        <div class="status-badge" id="connection-status">
+          <span class="status-dot disconnected" id="status-dot"></span>
+          <span id="status-text">Disconnected</span>
+        </div>
+        <div class="players-count-badge" id="active-players-badge">
+          👥 <span id="active-count">0</span>/2
+        </div>
+      </div>
+    </header>
+
+    <!-- Error Banner -->
+    <div class="error-banner hidden" id="login-error-msg"></div>
+
+    <!-- Section 1: Landing Page (Create Room / Join Room Choice Cards) -->
+    <section class="landing-grid" id="landing-section">
+      <!-- Create Room Card -->
+      <div class="card landing-card">
+        <div class="card-header">
+          <div class="card-icon">🚀</div>
+          <h2>Create a Room</h2>
+          <p>Type your username & click Create Room. A unique room code will be generated automatically!</p>
+        </div>
+        <form id="create-room-form" class="login-form">
+          <div class="input-group">
+            <label for="create-username-input">Your Username</label>
+            <input 
+              type="text" 
+              id="create-username-input" 
+              placeholder="e.g. Pallavi" 
+              maxlength="20" 
+              required 
+              autocomplete="off"
+            />
+          </div>
+          <button type="submit" class="btn btn-primary" id="create-room-btn">
+            <span>Create Room</span>
+            <span class="btn-icon">➔</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Join Room Card -->
+      <div class="card landing-card">
+        <div class="card-header">
+          <div class="card-icon">🔑</div>
+          <h2>Join a Room</h2>
+          <p>Enter a room code or use an invite link to join a friend's match.</p>
+        </div>
+        <form id="join-room-form" class="login-form">
+          <div class="input-group">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label for="join-roomcode-input">Room Code</label>
+              <button type="button" class="btn-text-action" id="gen-code-btn">🎲 Random Code</button>
+            </div>
+            <input 
+              type="text" 
+              id="join-roomcode-input" 
+              placeholder="e.g. A7K9P2" 
+              maxlength="6" 
+              required 
+              style="text-transform: uppercase; letter-spacing: 2px;"
+              autocomplete="off"
+            />
+          </div>
+          <div class="input-group">
+            <label for="join-username-input">Your Username</label>
+            <input 
+              type="text" 
+              id="join-username-input" 
+              placeholder="e.g. Rahul" 
+              maxlength="20" 
+              required 
+              autocomplete="off"
+            />
+          </div>
+          <button type="submit" class="btn btn-secondary" id="join-room-btn">
+            <span>Join Room</span>
+            <span class="btn-icon">➔</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Section 2: Dedicated Waiting Room UI -->
+    <section class="card waiting-card hidden" id="waiting-section">
+      <div class="waiting-header">
+        <h2>Waiting for Opponent...</h2>
+        <p>Your room has been generated! Share the room code or invite link with your friend.</p>
+      </div>
+
+      <div class="room-code-box">
+        <span class="code-label">YOUR GENERATED ROOM CODE</span>
+        <div class="code-display" id="waiting-room-code">------</div>
+      </div>
+
+      <div class="share-actions">
+        <button class="btn btn-gold" id="copy-code-btn">📋 Copy Room Code</button>
+        <button class="btn btn-secondary" id="copy-link-btn">🔗 Copy Invite Link</button>
+      </div>
+
+      <div class="waiting-footer">
+        <span class="status-dot connected"></span>
+        <span>Connected as <strong>Player X</strong>. Waiting for Player O to join...</span>
+      </div>
+    </section>
+
+    <!-- Section 3: Cosmic Focused Game Arena -->
+    <section class="game-section hidden" id="game-section">
+      <!-- Turn Status Banner -->
+      <div class="turn-banner" id="turn-banner">
+        <span class="turn-text" id="turn-text">Game Starting...</span>
+      </div>
+
+      <!-- Player Avatar Cards -->
+      <div class="players-grid">
+        <div class="player-card player-x" id="player-x-card">
+          <div class="player-avatar">X</div>
+          <div class="player-details">
+            <span class="player-role">Player X</span>
+            <span class="player-name" id="player-x-name">Waiting...</span>
+          </div>
+          <div class="turn-tag" id="player-x-tag">--</div>
+        </div>
+
+        <div class="vs-divider">VS</div>
+
+        <div class="player-card player-o" id="player-o-card">
+          <div class="player-avatar">O</div>
+          <div class="player-details">
+            <span class="player-role">Player O</span>
+            <span class="player-name" id="player-o-name">Waiting...</span>
+          </div>
+          <div class="turn-tag" id="player-o-tag">--</div>
+        </div>
+      </div>
+
+      <!-- 3D Perspective Grid Board Container -->
+      <div class="board-perspective-wrapper">
+        <div class="board disabled" id="game-board">
+          <button class="cell" data-index="0" aria-label="Cell 0"></button>
+          <button class="cell" data-index="1" aria-label="Cell 1"></button>
+          <button class="cell" data-index="2" aria-label="Cell 2"></button>
+          <button class="cell" data-index="3" aria-label="Cell 3"></button>
+          <button class="cell" data-index="4" aria-label="Cell 4"></button>
+          <button class="cell" data-index="5" aria-label="Cell 5"></button>
+          <button class="cell" data-index="6" aria-label="Cell 6"></button>
+          <button class="cell" data-index="7" aria-label="Cell 7"></button>
+          <button class="cell" data-index="8" aria-label="Cell 8"></button>
+        </div>
+      </div>
+
+      <!-- Game Controls -->
+      <div class="game-controls">
+        <button class="btn btn-secondary" id="reset-btn">Reset Room</button>
+      </div>
+    </section>
+
+    <!-- Section 4: Outcome Modal Overlay -->
+    <div class="modal-backdrop hidden" id="result-modal">
+      <div class="modal-card">
+        <div class="modal-icon" id="modal-icon">🏆</div>
+        <h2 class="modal-title" id="modal-title">Player X Wins!</h2>
+        <p class="modal-subtitle" id="modal-subtitle">Total Moves: 7</p>
+        <div class="modal-timer">
+          <span>Auto-resetting room state in </span>
+          <strong id="timer-countdown">5</strong>s...
+        </div>
+        <button class="btn btn-primary" id="modal-reset-btn">Return to Landing</button>
+      </div>
+    </div>
+
+    <!-- Section 5: Match History Table -->
+    <section class="card history-card" id="history-section">
+      <div class="card-header history-header">
+        <div>
+          <h2>Match History</h2>
+          <p>Completed games stored in MongoDB</p>
+        </div>
+        <button class="btn btn-sm btn-secondary" id="refresh-history-btn">↻ Refresh</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="history-table" id="history-table">
+          <thead>
+            <tr>
+              <th>Player X</th>
+              <th>Player O</th>
+              <th>Winner</th>
+              <th>Moves</th>
+              <th>Date & Time</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody">
+            <!-- Dynamic rows populated from GET /api/history -->
+          </tbody>
+        </table>
+        <div class="empty-state" id="history-empty-state">
+          <span class="empty-icon">🎮</span>
+          <p>No games played yet.<br>Complete your first match to see it here.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>XO TO Real-Time Multiplayer Tic Tac Toe • Node.js, Socket.io & MongoDB</p>
+    </footer>
+  </div>
+
+  <!-- Socket.io Client Script & Application Code -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
