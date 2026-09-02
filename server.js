@@ -1,9 +1,12 @@
+require('dotenv').config();
+
 const path = require('path');
 const http = require('http');
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { Server } = require('socket.io');
+const supabase = require('./config/db');
 
 const app = express();
 const server = http.createServer(app);
@@ -11,7 +14,6 @@ const io = new Server(server);
 const PORT = process.env.PORT || 3000;
 const JWT_SECRET = process.env.JWT_SECRET || 'tic-tac-toe-development-secret';
 
-const users = new Map();
 const rooms = new Map();
 
 app.use(express.json());
@@ -26,27 +28,72 @@ function validUsername(username) {
 }
 
 app.post('/api/auth/register', async (req, res) => {
-    const username = String(req.body.username || '').trim();
-    const password = String(req.body.password || '');
-    if (!validUsername(username) || password.length < 6) {
-        return res.status(400).json({ error: 'Use a 3-18 character username and a password of 6+ characters.' });
+    try {
+        const username = String(req.body.username || '').trim();
+        const password = String(req.body.password || '');
+        if (!validUsername(username) || password.length < 6) {
+            return res.status(400).json({ error: 'Use a 3-18 character username and a password of 6+ characters.' });
+        }
+
+        const { data: existingUser } = await supabase
+            .from('users')
+            .select('*')
+            .ilike('username', username)
+            .maybeSingle();
+
+        if (existingUser) {
+            return res.status(409).json({ error: 'That username is already taken.' });
+        }
+
+        const passwordHash = await bcrypt.hash(password, 10);
+
+        const { data, error } = await supabase
+            .from('users')
+            .insert([
+                {
+                    username: username,
+                    email: `${username.toLowerCase()}@game.com`,
+                    password: passwordHash
+                }
+            ])
+            .select();
+
+        if (error) {
+            console.error('Supabase registration error:', error);
+            return res.status(500).json({ error: 'User registration failed in database: ' + error.message });
+        }
+
+        res.status(201).json({ token: createToken(username), username });
+    } catch (err) {
+        res.status(500).json({ error: 'Server error during registration: ' + err.message });
     }
-    if (users.has(username.toLowerCase())) {
-        return res.status(409).json({ error: 'That username is already taken.' });
-    }
-    const passwordHash = await bcrypt.hash(password, 10);
-    users.set(username.toLowerCase(), { username, passwordHash });
-    res.status(201).json({ token: createToken(username), username });
 });
 
 app.post('/api/auth/login', async (req, res) => {
-    const username = String(req.body.username || '').trim();
-    const password = String(req.body.password || '');
-    const user = users.get(username.toLowerCase());
-    if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
-        return res.status(401).json({ error: 'Username or password is incorrect.' });
+    try {
+        const username = String(req.body.username || '').trim();
+        const password = String(req.body.password || '');
+
+        const { data: user, error } = await supabase
+            .from('users')
+            .select('*')
+            .ilike('username', username)
+            .maybeSingle();
+
+        if (error || !user) {
+            return res.status(401).json({ error: 'Username or password is incorrect.' });
+        }
+
+        const passwordMatch = await bcrypt.compare(password, user.password);
+        if (!passwordMatch) {
+            return res.status(401).json({ error: 'Username or password is incorrect.' });
+        }
+
+        const validUsernameName = user.username || username;
+        res.json({ token: createToken(validUsernameName), username: validUsernameName });
+    } catch (err) {
+        res.status(500).json({ error: 'Server error during login: ' + err.message });
     }
-    res.json({ token: createToken(user.username), username: user.username });
 });
 
 function roomSummary() {
