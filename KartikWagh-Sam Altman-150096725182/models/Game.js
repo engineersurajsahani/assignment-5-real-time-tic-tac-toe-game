@@ -1,5 +1,5 @@
 const mongoose = require("mongoose");
-
+//added mongoose library
 const gameSchema = new mongoose.Schema({
 
     playerX: {
