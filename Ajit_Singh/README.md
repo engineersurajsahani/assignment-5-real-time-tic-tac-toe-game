@@ -11,6 +11,10 @@ This project is a browser-based two-player game where:
 - turns, win detection, reset, and room state are managed server-side
 - the frontend is served from the public folder and updates automatically when the server emits game state
 
+## Deployment
+
+- GitHub Repository: https://github.com/ajit-builds/assignment-5-real-time-tic-tac-toe-game.git
+
 ## Features
 
 - User registration and login using bcrypt password hashing
