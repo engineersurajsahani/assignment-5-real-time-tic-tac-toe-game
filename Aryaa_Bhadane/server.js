@@ -49,10 +49,15 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/tic-tac-toe';
 
+// In-memory fallback history for environments without local MongoDB (e.g., Render cloud)
+const inMemoryHistory = [];
+
 mongoose
-  .connect(MONGO_URI)
+  .connect(MONGO_URI, {
+    serverSelectionTimeoutMS: 3000 // Fast timeout if MongoDB is not running locally/cloud
+  })
   .then(() => console.log('✅ Connected to MongoDB at', MONGO_URI))
-  .catch((err) => console.error('❌ MongoDB connection error:', err.message));
+  .catch((err) => console.log('⚠️ MongoDB not connected (using in-memory history mode):', err.message));
 
 /**
  * GameHistory schema — one document per completed game.
@@ -80,15 +85,20 @@ const GameHistory = mongoose.model('GameHistory', gameHistorySchema);
 /**
  * GET /api/history
  * Returns the most recent game-history records, sorted newest-first.
+ * Uses MongoDB if connected; otherwise falls back to in-memory history.
  */
 app.get('/api/history', async (_req, res) => {
   try {
-    const history = await GameHistory.find().sort({ playedAt: -1 }).limit(50);
-    res.json(history);
+    if (mongoose.connection.readyState === 1) {
+      const history = await GameHistory.find().sort({ playedAt: -1 }).limit(50);
+      return res.json(history);
+    }
   } catch (err) {
-    console.error('Error fetching game history:', err.message);
-    res.status(500).json({ error: 'Failed to fetch game history' });
+    console.error('Error fetching game history from MongoDB:', err.message);
   }
+  // Return in-memory history if DB is not connected or query fails
+  const sorted = [...inMemoryHistory].sort((a, b) => new Date(b.playedAt) - new Date(a.playedAt));
+  res.json(sorted.slice(0, 50));
 });
 
 // ──────────────────────────────────────────────
@@ -377,28 +387,35 @@ io.on('connection', (socket) => {
 // ──────────────────────────────────────────────
 
 /**
- * saveGameHistory — persists a completed game to MongoDB.
+ * saveGameHistory — persists a completed game to MongoDB (and in-memory fallback).
  * Wrapped in try/catch so a DB error never crashes the server.
  */
 async function saveGameHistory(result) {
-  try {
-    // Resolve player usernames
-    const pArr = Object.values(players);
-    const px = pArr.find((p) => p.symbol === 'X');
-    const po = pArr.find((p) => p.symbol === 'O');
+  // Resolve player usernames
+  const pArr = Object.values(players);
+  const px = pArr.find((p) => p.symbol === 'X');
+  const po = pArr.find((p) => p.symbol === 'O');
 
-    const record = new GameHistory({
-      playerX: px ? px.username : 'Unknown',
-      playerO: po ? po.username : 'Unknown',
-      winner: result, // "X", "O", or "Draw"
-      totalMoves: moveCount,
-      playedAt: new Date()
-    });
+  const historyRecord = {
+    playerX: px ? px.username : 'Unknown',
+    playerO: po ? po.username : 'Unknown',
+    winner: result, // "X", "O", or "Draw"
+    totalMoves: moveCount,
+    playedAt: new Date()
+  };
 
-    await record.save();
-    console.log('💾 Game history saved to MongoDB.');
-  } catch (err) {
-    console.error('❌ Failed to save game history:', err.message);
+  // Always store in inMemoryHistory for fast fallback
+  inMemoryHistory.unshift(historyRecord);
+
+  // Try saving to MongoDB if connected
+  if (mongoose.connection.readyState === 1) {
+    try {
+      const record = new GameHistory(historyRecord);
+      await record.save();
+      console.log('💾 Game history saved to MongoDB.');
+    } catch (err) {
+      console.error('❌ Failed to save game history to MongoDB:', err.message);
+    }
   }
 }
 
