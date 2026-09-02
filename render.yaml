@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: tic-tac-toe-game
+    runtime: node
+    plan: free
+    rootDir: Aryaa_Bhadane
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: MONGO_URI
+        value: mongodb://127.0.0.1:27017/tic-tac-toe
