@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Real-Time Multiplayer Tic Tac Toe Game - Play with friends online using Socket.io">
+  <title>Tic Tac Toe - Real-Time Multiplayer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================ -->
+  <!-- LOGIN SCREEN -->
+  <!-- Shown when the user has not joined yet -->
+  <!-- ============================================ -->
+  <div id="login-screen" class="screen">
+    <div class="login-container">
+      <h1 id="login-title">🎮 Tic Tac Toe</h1>
+      <p class="subtitle">Real-Time Multiplayer Game</p>
+
+      <div class="input-group">
+        <input type="text" id="username-input" placeholder="Enter your username" maxlength="20" autocomplete="off">
+        <button id="join-btn" onclick="handleLogin()">Join Game</button>
+      </div>
+
+      <!-- Error/status messages appear here -->
+      <p id="login-message" class="message"></p>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- GAME SCREEN -->
+  <!-- Shown after successful login -->
+  <!-- ============================================ -->
+  <div id="game-screen" class="screen hidden">
+
+    <!-- Game Header -->
+    <div class="game-header">
+      <h1 id="game-title">🎮 Tic Tac Toe</h1>
+
+      <!-- Connection status indicator -->
+      <div class="status-bar">
+        <span id="connection-status" class="status connected">🟢 Connected</span>
+        <span id="player-count" class="player-count">Players: 0/2</span>
+      </div>
+    </div>
+
+    <!-- Player Cards -->
+    <div class="players-section">
+      <div id="player-x-card" class="player-card">
+        <div class="player-symbol x-symbol">X</div>
+        <div id="player-x-name" class="player-name">Waiting...</div>
+      </div>
+
+      <div class="vs-text">VS</div>
+
+      <div id="player-o-card" class="player-card">
+        <div class="player-symbol o-symbol">O</div>
+        <div id="player-o-name" class="player-name">Waiting...</div>
+      </div>
+    </div>
+
+    <!-- Current Turn Message -->
+    <p id="turn-message" class="turn-message">Waiting for players...</p>
+
+    <!-- 3x3 Tic Tac Toe Board -->
+    <div id="board" class="board">
+      <div class="cell" data-index="0" onclick="handleCellClick(0)"></div>
+      <div class="cell" data-index="1" onclick="handleCellClick(1)"></div>
+      <div class="cell" data-index="2" onclick="handleCellClick(2)"></div>
+      <div class="cell" data-index="3" onclick="handleCellClick(3)"></div>
+      <div class="cell" data-index="4" onclick="handleCellClick(4)"></div>
+      <div class="cell" data-index="5" onclick="handleCellClick(5)"></div>
+      <div class="cell" data-index="6" onclick="handleCellClick(6)"></div>
+      <div class="cell" data-index="7" onclick="handleCellClick(7)"></div>
+      <div class="cell" data-index="8" onclick="handleCellClick(8)"></div>
+    </div>
+
+    <!-- Reset Game Button -->
+    <button id="reset-btn" class="reset-btn" onclick="handleReset()">Reset Game</button>
+
+    <!-- Game History Section -->
+    <div class="history-section">
+      <h2>📜 Game History</h2>
+      <button id="load-history-btn" class="history-btn" onclick="loadHistory()">Load History</button>
+      <div id="history-container" class="history-container"></div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- WINNER / DRAW POPUP -->
+  <!-- Shown when the game ends -->
+  <!-- ============================================ -->
+  <div id="popup-overlay" class="popup-overlay hidden">
+    <div class="popup">
+      <h2 id="popup-title">🏆 Game Over!</h2>
+      <p id="popup-message" class="popup-message"></p>
+      <button id="play-again-btn" class="play-again-btn" onclick="handleReset()">Play Again</button>
+    </div>
+  </div>
+
+  <!-- Load Socket.io client library (served automatically by Socket.io server) -->
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- Load our game script -->
+  <script src="script.js"></script>
+</body>
+</html>
