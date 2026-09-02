@@ -110,6 +110,6 @@ Game history is exposed via `GET /api/history` and rendered on the page under "R
 - If a player disconnects mid-game, the game resets and the remaining player must log in again, per the assignment spec.
 - To switch to Supabase or Firebase instead of MongoDB, replace `models/GameHistory.js` and the `saveGameHistory()` / `/api/history` logic in `server.js` with the equivalent client calls — the rest of the app (Socket.io events, frontend) does not need to change.
 
-## 👤 Author
-
-Add your name and course details here before submission.
+Aditya Kumbhar
+Live Link:
+https://assignment-5-tic-tac-toe-game.onrender.com 
