@@ -1,4 +1,15 @@
-# Real-Time Multiplayer Tic Tac Toe
+# Real-Time Multiplayer Tic Tac Toe Game
+
+🚀 **Live Deployment Links:**
+- **Render:** [https://samarth-assignment-5-real-time-tic-tac-toe-game.onrender.com](https://samarth-assignment-5-real-time-tic-tac-toe-game.onrender.com)
+- **Vercel:** [https://samarth-assignment-5-real-time-tic-tac-toe-game.vercel.app](https://samarth-assignment-5-real-time-tic-tac-toe-game.vercel.app)
+
+---
+
+- **Name:** Samarth Navale
+- **Roll No:** 150096725148
+
+---
 
 A simple, real-time multiplayer 2-player Tic Tac Toe web application built with Node.js, Express, Socket.io, and MongoDB with Mongoose.
 
@@ -23,20 +34,33 @@ A simple, real-time multiplayer 2-player Tic Tac Toe web application built with 
 ## Folder Structure
 
 ```text
-Assignment5/
-├── server.js
-├── package.json
-├── .env
+.
 ├── README.md
-└── public/
-    ├── index.html
-    ├── style.css
-    └── script.js
+├── vercel.json
+├── render.yaml
+└── Samarth_Navale_150096725148/
+    ├── server.js
+    ├── package.json
+    ├── package-lock.json
+    ├── .env
+    ├── .env.example
+    ├── .gitignore
+    ├── vercel.json
+    ├── render.yaml
+    └── public/
+        ├── index.html
+        ├── style.css
+        └── script.js
 ```
 
 ## Installation
 
-1. Clone or navigate to the project directory.
+1. Navigate to the project directory:
+
+```bash
+cd Samarth_Navale_150096725148
+```
+
 2. Install dependencies:
 
 ```bash
@@ -45,9 +69,9 @@ npm install
 
 ## MongoDB Setup
 
-Ensure MongoDB is installed and running locally on the default port `27017` or have a remote MongoDB URI ready.
+Ensure MongoDB is installed and running locally on port `27017` or use a remote MongoDB Atlas URI.
 
-To start local MongoDB service (e.g. with brew or system service):
+To start local MongoDB service (e.g. with brew):
 
 ```bash
 brew services start mongodb-community
@@ -55,7 +79,7 @@ brew services start mongodb-community
 
 ## Environment Variables (.env)
 
-Create or verify the `.env` file in the root directory:
+Create or verify `.env` inside `Samarth_Navale_150096725148/`:
 
 ```env
 MONGO_URI=mongodb://localhost:27017/tictactoe
