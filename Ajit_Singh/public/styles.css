@@ -1,0 +1,510 @@
+* {
+    box-sizing: border-box
+}
+
+:root {
+    --ink: #182b29;
+    --paper: #f4f0e7;
+    --lime: #d5ec58;
+    --coral: #ed725d;
+    --muted: #73807b;
+    --line: #d8d4ca
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh
+}
+
+.grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .08;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")
+}
+
+.shell {
+    max-width: 1160px;
+    margin: auto;
+    padding: 28px 46px 60px
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 22px
+}
+
+.brand {
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-decoration: none;
+    color: var(--ink)
+}
+
+.brand-mark {
+    display: inline-grid;
+    place-items: center;
+    background: var(--lime);
+    width: 25px;
+    height: 25px;
+    margin-right: 8px;
+    font-size: 19px
+}
+
+.live-label,
+.eyebrow,
+small,
+.panel-title,
+.turn-label {
+    font: 500 11px 'DM Mono', monospace;
+    letter-spacing: .12em
+}
+
+.live-label {
+    color: var(--muted)
+}
+
+.live-label i {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--coral);
+    margin-right: 8px
+}
+
+.view {
+    padding-top: 92px
+}
+
+.auth-view {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 100px;
+    align-items: center;
+    max-width: 950px;
+    margin: auto
+}
+
+.eyebrow {
+    color: var(--muted);
+    margin: 0 0 17px
+}
+
+.intro h1,
+.section-heading h2,
+.game-head h2 {
+    font-size: clamp(50px, 7vw, 94px);
+    line-height: .91;
+    letter-spacing: -.06em;
+    margin: 0;
+    font-weight: 600
+}
+
+.intro h1 em,
+.section-heading h2 em {
+    font-style: normal;
+    color: var(--coral)
+}
+
+.intro-copy {
+    color: var(--muted);
+    line-height: 1.55;
+    margin-top: 27px
+}
+
+.auth-panel {
+    border-left: 1px solid var(--line);
+    padding-left: 45px
+}
+
+.mode-switch {
+    display: flex;
+    gap: 24px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 35px
+}
+
+.mode {
+    border: 0;
+    background: none;
+    padding: 0 0 13px;
+    color: var(--muted);
+    font: 500 13px 'Space Grotesk';
+    cursor: pointer
+}
+
+.mode.active {
+    color: var(--ink);
+    border-bottom: 2px solid var(--coral)
+}
+
+label {
+    display: block;
+    font: 500 11px 'DM Mono';
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin: 20px 0;
+    color: var(--muted)
+}
+
+input {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid #adb8b0;
+    background: transparent;
+    padding: 11px 0;
+    color: var(--ink);
+    font: 16px 'Space Grotesk';
+    outline: 0
+}
+
+input:focus {
+    border-color: var(--coral)
+}
+
+.primary-btn,
+.secondary-btn {
+    border: 0;
+    cursor: pointer;
+    font: 600 14px 'Space Grotesk';
+    display: flex;
+    justify-content: space-between;
+    align-items: center
+}
+
+.primary-btn {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 17px 19px;
+    width: 100%;
+    margin-top: 31px
+}
+
+.primary-btn:hover {
+    background: var(--coral)
+}
+
+.form-message {
+    color: var(--coral);
+    font-size: 12px;
+    min-height: 18px
+}
+
+.hidden {
+    display: none !important
+}
+
+.section-heading,
+.game-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start
+}
+
+.text-btn {
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: 500 12px 'DM Mono';
+    cursor: pointer
+}
+
+.text-btn:hover {
+    color: var(--coral)
+}
+
+.lobby-grid {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    margin-top: 70px;
+    gap: 48px
+}
+
+.create-panel {
+    background: var(--lime);
+    padding: 35px;
+    min-height: 270px;
+    display: flex;
+    flex-direction: column
+}
+
+.create-panel h3 {
+    font-size: 30px;
+    letter-spacing: -.04em;
+    line-height: 1.05;
+    margin: 20px 0 auto
+}
+
+.create-panel .primary-btn {
+    background: var(--ink);
+    margin-top: 28px
+}
+
+.rooms-panel {
+    border-top: 1px solid var(--ink)
+}
+
+.panel-title {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    color: var(--muted)
+}
+
+.rooms-list {
+    border-top: 1px solid var(--line)
+}
+
+.room-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line)
+}
+
+.room-meta strong {
+    display: block;
+    font-size: 16px
+}
+
+.room-meta small {
+    color: var(--muted);
+    font-size: 10px
+}
+
+.join-btn {
+    background: none;
+    border: 1px solid var(--ink);
+    padding: 9px 14px;
+    font: 500 12px 'DM Mono';
+    cursor: pointer
+}
+
+.join-btn:hover {
+    background: var(--ink);
+    color: var(--paper)
+}
+
+.empty {
+    color: var(--muted);
+    line-height: 1.5;
+    font-size: 14px;
+    padding: 30px 0
+}
+
+.game-head {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 28px
+}
+
+.game-head h2 {
+    font-size: 43px
+}
+
+.blink {
+    color: var(--coral)
+}
+
+.game-layout {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 100px;
+    margin-top: 52px
+}
+
+.player-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid var(--line);
+    opacity: .5
+}
+
+.player-card.active {
+    opacity: 1
+}
+
+.symbol {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    font: bold 20px 'DM Mono';
+    border: 1px solid var(--ink)
+}
+
+.symbol.x {
+    color: var(--coral)
+}
+
+.symbol.o {
+    color: #709a82
+}
+
+.player-card strong,
+.player-card small {
+    display: block
+}
+
+.player-card small {
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 4px
+}
+
+.versus {
+    font: 10px 'DM Mono';
+    color: var(--muted);
+    padding: 12px 0
+}
+
+.status-box {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 40px;
+    color: var(--muted);
+    font: 10px 'DM Mono';
+    text-transform: uppercase
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--lime);
+    border-radius: 50%
+}
+
+.board-wrap {
+    max-width: 500px
+}
+
+.turn-label {
+    text-align: center;
+    color: var(--muted);
+    height: 32px
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    aspect-ratio: 1;
+    border: 1px solid var(--ink)
+}
+
+.cell {
+    border: 0;
+    border-right: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    background: transparent;
+    display: grid;
+    place-items: center;
+    font: bold clamp(45px, 9vw, 90px) 'DM Mono';
+    cursor: pointer;
+    color: var(--coral)
+}
+
+.cell:nth-child(3n) {
+    border-right: 0
+}
+
+.cell:nth-child(n+7) {
+    border-bottom: 0
+}
+
+.cell:hover:not(:disabled) {
+    background: #e9e4d9
+}
+
+.cell.o {
+    color: #709a82
+}
+
+.secondary-btn {
+    background: var(--lime);
+    padding: 14px 19px;
+    margin: 24px auto 0
+}
+
+.secondary-btn:hover {
+    background: var(--coral)
+}
+
+@media(max-width:700px) {
+    .shell {
+        padding: 20px 22px 40px
+    }
+
+    .view {
+        padding-top: 60px
+    }
+
+    .auth-view {
+        display: block
+    }
+
+    .auth-panel {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        padding: 30px 0 0;
+        margin-top: 55px
+    }
+
+    .lobby-grid,
+    .game-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        margin-top: 45px
+    }
+
+    .create-panel {
+        min-height: 220px
+    }
+
+    .game-head h2 {
+        font-size: 29px
+    }
+
+    .game-layout {
+        gap: 25px
+    }
+
+    .players {
+        display: grid;
+        grid-template-columns: 1fr 30px 1fr;
+        gap: 8px
+    }
+
+    .versus {
+        text-align: center;
+        align-self: center
+    }
+
+    .status-box {
+        grid-column: 1/-1;
+        margin-top: 15px
+    }
+
+    .player-card {
+        padding: 10px 0
+    }
+
+    .game-head {
+        gap: 25px
+    }
+
+    .intro h1 {
+        font-size: 64px
+    }
+}
