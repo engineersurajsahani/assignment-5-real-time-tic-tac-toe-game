@@ -4,7 +4,7 @@ const cors = require("cors");
 const dotenv = require("dotenv");
 const mongoose = require("mongoose");
 const { Server } = require("socket.io");
-
+//added all the libraries used 
 const Game = require("./models/Game");
 
 dotenv.config();
@@ -73,7 +73,7 @@ function checkWinner() {
 
     return null;
 }
-
+//resetGameState
 function resetGameState() {
 
     board = [
