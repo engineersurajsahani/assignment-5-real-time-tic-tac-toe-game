@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gridlock | Tic Tac Toe</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="intro">
+      <p class="kicker">REAL-TIME ARCADE</p>
+      <h1>Gridlock<span>.</span></h1>
+      <p class="lede">A clean, quick match for two minds. Create a room, share the code, and make your mark.</p>
+    </section>
+
+    <section id="lobby" class="panel lobby-panel">
+      <div class="tabs"><button class="tab active" data-mode="create">Create room</button><button class="tab" data-mode="join">Join room</button></div>
+      <form id="room-form">
+        <label for="player-name">Your name</label>
+        <input id="player-name" maxlength="24" required placeholder="e.g. Sam">
+        <div id="room-code-wrap" class="hidden"><label for="room-code">Room code</label><input id="room-code" maxlength="6" placeholder="ABC123"></div>
+        <button class="primary" type="submit"><span id="form-label">Create a room</span><span aria-hidden="true">&#8594;</span></button>
+      </form>
+      <p id="lobby-error" class="error" role="alert"></p>
+    </section>
+
+    <section id="game" class="hidden">
+      <div class="game-top"><div><p class="kicker">ROOM <strong id="room-id"></strong></p><p id="room-status" class="status">Waiting for an opponent</p></div><button id="copy-room" class="secondary" type="button">Copy code</button></div>
+      <div class="scoreline"><div><span id="player-x-name">You</span><b class="x-color">X</b></div><div id="turn-message" class="turn-message">Waiting...</div><div><b class="o-color">O</b><span id="player-o-name">Opponent</span></div></div>
+      <div id="board" class="board" role="grid" aria-label="Tic tac toe board"></div>
+      <div class="game-actions"><p id="game-message">Share the room code to invite someone.</p><button id="restart" class="secondary hidden" type="button">Play again</button></div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body>
+</html>
