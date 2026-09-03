@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time Tic Tac Toe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>Real-Time Tic Tac Toe</h1>
+
+    <div id="connection-status" class="status disconnected">
+      Connecting...
+    </div>
+
+    <div id="login-section">
+      <h2>Join Game</h2>
+
+      <form id="login-form">
+        <input
+          type="text"
+          id="username"
+          placeholder="Enter username"
+          maxlength="20"
+          autocomplete="off"
+          required
+        >
+
+        <button type="submit">Join Game</button>
+      </form>
+
+      <p id="login-error"></p>
+    </div>
+
+    <div id="game-section" class="hidden">
+
+      <div class="game-info">
+
+        <div class="players">
+          <div class="player-card" id="player-x">
+            <span class="player-name">Player X</span>
+            <span class="player-symbol">X</span>
+          </div>
+
+          <div class="player-card" id="player-o">
+            <span class="player-name">Player O</span>
+            <span class="player-symbol">O</span>
+          </div>
+        </div>
+
+        <div class="active-players">
+          Active Players: <span id="player-count">0</span>/2
+        </div>
+
+        <div id="turn-display">
+          Waiting for players...
+        </div>
+
+      </div>
+
+      <div id="board" class="board">
+
+        <button class="cell" data-index="0"></button>
+        <button class="cell" data-index="1"></button>
+        <button class="cell" data-index="2"></button>
+
+        <button class="cell" data-index="3"></button>
+        <button class="cell" data-index="4"></button>
+        <button class="cell" data-index="5"></button>
+
+        <button class="cell" data-index="6"></button>
+        <button class="cell" data-index="7"></button>
+        <button class="cell" data-index="8"></button>
+
+      </div>
+
+      <button id="reset-button">Reset Game</button>
+
+      <div id="winner-modal" class="modal hidden">
+        <div class="modal-content">
+          <h2 id="winner-message"></h2>
+          <button id="play-again-button">Play Again</button>
+        </div>
+      </div>
+
+      <div class="history-section">
+        <h2>Game History</h2>
+
+        <div id="history-list">
+          <p>No games played yet.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>

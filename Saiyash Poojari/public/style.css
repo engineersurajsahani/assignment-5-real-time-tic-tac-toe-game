@@ -1,0 +1,273 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 650px;
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 20px;
+  font-size: 32px;
+}
+
+h2 {
+  margin-bottom: 15px;
+}
+
+.status {
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 25px;
+  font-weight: bold;
+}
+
+.connected {
+  background: #d4edda;
+  color: #155724;
+}
+
+.disconnected {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+#login-section {
+  padding: 20px 0;
+}
+
+#login-form {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+#username {
+  width: 70%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#login-form button {
+  background: #222;
+  color: white;
+}
+
+#login-form button:hover {
+  background: #444;
+}
+
+#login-error {
+  color: #dc3545;
+  margin-top: 12px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.game-info {
+  margin-bottom: 25px;
+}
+
+.players {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.player-card {
+  flex: 1;
+  padding: 15px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.player-name {
+  font-weight: bold;
+}
+
+.player-symbol {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.active-players {
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+#turn-display {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.board {
+  width: min(90vw, 420px);
+  aspect-ratio: 1;
+  margin: 0 auto 25px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.cell {
+  background: #f1f1f1;
+  border: 2px solid #222;
+  border-radius: 10px;
+  font-size: clamp(40px, 10vw, 70px);
+  font-weight: bold;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cell:hover {
+  background: #e2e2e2;
+}
+
+.cell:disabled {
+  cursor: not-allowed;
+}
+
+#reset-button {
+  background: #222;
+  color: white;
+  margin-bottom: 30px;
+}
+
+#reset-button:hover {
+  background: #444;
+}
+
+.history-section {
+  border-top: 1px solid #ddd;
+  padding-top: 25px;
+  text-align: left;
+}
+
+.history-section h2 {
+  text-align: center;
+}
+
+#history-list {
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.history-item {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-content {
+  background: white;
+  padding: 35px;
+  border-radius: 16px;
+  width: min(90%, 400px);
+  animation: winnerAnimation 0.5s ease;
+}
+
+.modal-content h2 {
+  font-size: 30px;
+  margin-bottom: 25px;
+}
+
+#play-again-button {
+  background: #222;
+  color: white;
+}
+
+#play-again-button:hover {
+  background: #444;
+}
+
+@keyframes winnerAnimation {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+
+  70% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  #login-form {
+    flex-direction: column;
+  }
+
+  #username {
+    width: 100%;
+  }
+
+  #login-form button {
+    width: 100%;
+  }
+
+  .players {
+    flex-direction: column;
+  }
+
+  .board {
+    gap: 5px;
+  }
+}
