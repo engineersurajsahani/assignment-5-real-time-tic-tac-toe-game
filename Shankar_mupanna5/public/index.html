@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time Multiplayer Tic Tac Toe</title>
+  <meta name="description" content="A real-time multiplayer Tic Tac Toe web application built with Socket.io, Node.js, Express, and MongoDB.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header with Connection Status -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="game-icon">🎮</span>
+        <h1>TIC TAC TOE</h1>
+        <span class="badge-live">REALTIME</span>
+      </div>
+      <div id="connection-status" class="connection-status disconnected">
+        <span class="status-dot"></span>
+        <span id="status-text">Connecting...</span>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="main-card">
+
+      <!-- 1. LOGIN SCREEN -->
+      <section id="login-screen" class="view-section active">
+        <div class="card-hero">
+          <h2>Welcome to the Arena</h2>
+          <p class="subtitle">Enter your username to challenge an opponent in real time!</p>
+        </div>
+
+        <form id="login-form" onsubmit="return false;">
+          <div class="form-group">
+            <label for="username-input">Enter Username</label>
+            <div class="input-wrapper">
+              <span class="input-icon">👤</span>
+              <input 
+                type="text" 
+                id="username-input" 
+                placeholder="e.g. Shankar" 
+                maxlength="20" 
+                autocomplete="off"
+                required
+              />
+            </div>
+            <p id="login-error-msg" class="error-msg hidden"></p>
+          </div>
+
+          <button type="submit" id="login-btn" class="btn btn-primary">
+            <span>JOIN GAME</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- 2. WAITING SCREEN -->
+      <section id="waiting-screen" class="view-section hidden">
+        <div class="waiting-card">
+          <div class="player-identity-badge">
+            <span class="label">Your Symbol</span>
+            <span id="user-symbol-badge" class="symbol-tag symbol-x">X</span>
+          </div>
+
+          <div class="spinner-container">
+            <div class="pulse-ring"></div>
+            <div class="spinner-icon">⚔️</div>
+          </div>
+
+          <h3>Waiting for an Opponent...</h3>
+          <p class="subtitle">Share the URL with a friend in another window or device!</p>
+
+          <div class="player-count-pill">
+            <span class="dot pulse"></span>
+            <span>Active Players: <strong id="waiting-count">1</strong> / 2</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. GAME SCREEN -->
+      <section id="game-screen" class="view-section hidden">
+        <!-- Scoreboard Header -->
+        <div class="scoreboard">
+          <div id="player-x-card" class="player-card">
+            <span class="player-symbol symbol-x">X</span>
+            <div class="player-meta">
+              <span id="player-x-name" class="player-name">Player X</span>
+              <span class="player-role">Player 1</span>
+            </div>
+          </div>
+
+          <div class="versus-divider">VS</div>
+
+          <div id="player-o-card" class="player-card">
+            <span class="player-symbol symbol-o">O</span>
+            <div class="player-meta">
+              <span id="player-o-name" class="player-name">Player O</span>
+              <span class="player-role">Player 2</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Turn & Game Status Banner -->
+        <div id="turn-banner" class="turn-banner">
+          <span id="turn-indicator-symbol" class="symbol-inline symbol-x">X</span>
+          <span id="turn-text">'s Turn</span>
+        </div>
+
+        <!-- 3x3 Tic Tac Toe Grid -->
+        <div id="board" class="board-grid">
+          <button class="cell" data-index="0" id="cell-0" aria-label="Cell 1"></button>
+          <button class="cell" data-index="1" id="cell-1" aria-label="Cell 2"></button>
+          <button class="cell" data-index="2" id="cell-2" aria-label="Cell 3"></button>
+          <button class="cell" data-index="3" id="cell-3" aria-label="Cell 4"></button>
+          <button class="cell" data-index="4" id="cell-4" aria-label="Cell 5"></button>
+          <button class="cell" data-index="5" id="cell-5" aria-label="Cell 6"></button>
+          <button class="cell" data-index="6" id="cell-6" aria-label="Cell 7"></button>
+          <button class="cell" data-index="7" id="cell-7" aria-label="Cell 8"></button>
+          <button class="cell" data-index="8" id="cell-8" aria-label="Cell 9"></button>
+        </div>
+
+        <!-- Active Players Counter Footer -->
+        <div class="game-footer">
+          <div class="active-pill">
+            <span class="dot green"></span>
+            <span>Active Players: <strong id="active-players-count">2</strong> / 2</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 4. WINNER MODAL -->
+    <div id="winner-modal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="confetti-wrapper" id="confetti-wrapper"></div>
+        <div id="modal-icon" class="modal-icon">🏆</div>
+        <h2 id="modal-title">SHANKAR WINS!</h2>
+        <p id="modal-subtitle" class="modal-subtitle">Congratulations on a victory!</p>
+        
+        <div class="modal-stats">
+          <div class="stat-box">
+            <span class="stat-label">Total Moves</span>
+            <span id="modal-moves" class="stat-value">7</span>
+          </div>
+        </div>
+
+        <div class="reset-countdown-bar">
+          <div id="countdown-progress" class="progress-fill"></div>
+        </div>
+        <p class="reset-notice">New game will start automatically in 8s...</p>
+      </div>
+    </div>
+
+    <!-- 5. GAME HISTORY SECTION -->
+    <section id="history-section" class="history-card">
+      <div class="history-header">
+        <div class="history-title">
+          <h3>📜 Match History</h3>
+          <span class="history-badge">Recent Games</span>
+        </div>
+        <button id="refresh-history-btn" class="btn-refresh" title="Refresh Match History">
+          🔄 Refresh
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Player X</th>
+              <th>Player O</th>
+              <th>Result</th>
+              <th>Moves</th>
+              <th>Date & Time</th>
+            </tr>
+          </thead>
+          <tbody id="history-table-body">
+            <tr>
+              <td colspan="5" class="loading-td">Loading game history...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p>Socket Programming Assignment | Real-Time Multiplayer Tic Tac Toe</p>
+    </footer>
+  </div>
+
+  <!-- Socket.io Library -->
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- Application Client Script -->
+  <script src="script.js"></script>
+</body>
+</html>
