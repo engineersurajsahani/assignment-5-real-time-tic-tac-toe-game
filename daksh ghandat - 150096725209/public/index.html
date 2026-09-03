@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe - Real-Time Multiplayer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Connection Status -->
+        <div id="connection-status" class="connection-status disconnected">
+            <span class="status-dot"></span>
+            <span class="status-text">Disconnected</span>
+        </div>
+
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen active">
+            <div class="login-container">
+                <div class="game-logo">
+                    <div class="logo-board">
+                        <span class="logo-x">X</span>
+                        <span class="logo-o">O</span>
+                    </div>
+                </div>
+                <h1 class="game-title">Tic Tac Toe</h1>
+                <p class="game-description">Real-Time Multiplayer Game</p>
+                <p class="game-sub-description">Challenge a friend in a classic game of Tic Tac Toe!</p>
+
+                <div class="login-form">
+                    <input
+                        type="text"
+                        id="username-input"
+                        class="username-input"
+                        placeholder="Enter your username"
+                        maxlength="20"
+                        autocomplete="off"
+                    >
+                    <button id="login-btn" class="login-btn">Join Game</button>
+                </div>
+
+                <div id="login-error" class="error-message"></div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="game-container">
+                <!-- Header -->
+                <div class="game-header">
+                    <h1 class="header-title">Tic Tac Toe</h1>
+                </div>
+
+                <!-- Player Info -->
+                <div class="players-section">
+                    <div class="player-card" id="player-x-card">
+                        <div class="player-symbol x-symbol">X</div>
+                        <div class="player-details">
+                            <span class="player-label">Player X</span>
+                            <span class="player-name" id="player-x-name">Waiting...</span>
+                        </div>
+                    </div>
+
+                    <div class="vs-badge">
+                        <span id="players-count">0/2</span>
+                    </div>
+
+                    <div class="player-card" id="player-o-card">
+                        <div class="player-symbol o-symbol">O</div>
+                        <div class="player-details">
+                            <span class="player-label">Player O</span>
+                            <span class="player-name" id="player-o-name">Waiting...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Turn Indicator -->
+                <div class="turn-indicator" id="turn-indicator">
+                    <span class="turn-text" id="turn-text">Waiting for players...</span>
+                </div>
+
+                <!-- Game Board -->
+                <div class="board-container">
+                    <div class="board" id="game-board">
+                        <div class="cell" data-index="0"></div>
+                        <div class="cell" data-index="1"></div>
+                        <div class="cell" data-index="2"></div>
+                        <div class="cell" data-index="3"></div>
+                        <div class="cell" data-index="4"></div>
+                        <div class="cell" data-index="5"></div>
+                        <div class="cell" data-index="6"></div>
+                        <div class="cell" data-index="7"></div>
+                        <div class="cell" data-index="8"></div>
+                    </div>
+                </div>
+
+                <!-- Game History -->
+                <div class="history-section">
+                    <h2 class="history-title">Game History</h2>
+                    <div class="history-table-wrapper">
+                        <table class="history-table" id="history-table">
+                            <thead>
+                                <tr>
+                                    <th>Player X</th>
+                                    <th>Player O</th>
+                                    <th>Result</th>
+                                    <th>Moves</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-body">
+                                <tr id="no-history-row">
+                                    <td colspan="5" class="no-history">No games played yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Modal -->
+        <div id="game-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-icon" id="modal-icon"></div>
+                <h2 class="modal-title" id="modal-title"></h2>
+                <p class="modal-message" id="modal-message"></p>
+                <p class="modal-sub" id="modal-sub"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
