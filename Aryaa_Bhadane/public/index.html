@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic Tac Toe — Real-Time Multiplayer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ───────────── STATUS BAR ───────────── -->
+  <div class="status-bar">
+    <span id="connection-status" class="status-dot disconnected"></span>
+    <span id="connection-text">Disconnected</span>
+    <span class="spacer"></span>
+    <span id="player-count">0 / 2 players</span>
+  </div>
+
+  <!-- ───────────── MAIN CONTAINER ───────────── -->
+  <div class="container">
+
+    <h1 class="title">Tic Tac Toe</h1>
+    <p class="subtitle">Real-Time Multiplayer</p>
+
+    <!-- ───── LOGIN SECTION ───── -->
+    <section id="login-section" class="card">
+      <h2>Join the Game</h2>
+      <form id="login-form" autocomplete="off">
+        <input
+          type="text"
+          id="username-input"
+          placeholder="Enter your username"
+          maxlength="20"
+          required
+        />
+        <button type="submit" class="btn">Play</button>
+      </form>
+      <p id="login-error" class="error-msg"></p>
+    </section>
+
+    <!-- ───── GAME SECTION (hidden until both players log in) ───── -->
+    <section id="game-section" class="card hidden">
+
+      <!-- Player info strip -->
+      <div class="players-strip">
+        <div id="player-x" class="player-badge">
+          <span class="symbol x">X</span>
+          <span class="name">—</span>
+        </div>
+        <div id="turn-indicator" class="turn-indicator">Waiting…</div>
+        <div id="player-o" class="player-badge">
+          <span class="symbol o">O</span>
+          <span class="name">—</span>
+        </div>
+      </div>
+
+      <!-- 3×3 board (cells rendered by JS) -->
+      <div id="board" class="board"></div>
+    </section>
+
+    <!-- ───── GAME HISTORY SECTION ───── -->
+    <section id="history-section" class="card">
+      <h2>Game History</h2>
+      <div id="history-list" class="history-list">
+        <p class="muted">No games played yet.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ───────────── WINNER MODAL ───────────── -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal">
+      <h2 id="modal-title">Game Over</h2>
+      <p id="modal-message"></p>
+      <button id="modal-close" class="btn">OK</button>
+    </div>
+  </div>
+
+  <!-- Socket.io client (served automatically by the Socket.io server) -->
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- Application logic -->
+  <script src="script.js"></script>
+</body>
+</html>
