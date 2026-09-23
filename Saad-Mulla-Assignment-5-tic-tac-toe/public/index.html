@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="status" id="status">Connecting...</div>
+
+    <div class="container" id="loginBox">
+        <h1>Tic Tac Toe</h1>
+        <input type="text" id="usernameInput" placeholder="Enter your username">
+        <button id="loginBtn">Join Game</button>
+        <p id="loginError"></p>
+    </div>
+
+    <div class="container hidden" id="gameBox">
+        <h2 id="turnText">Waiting for players...</h2>
+        <p id="playersText">Players: 0/2</p>
+
+        <div class="board" id="board">
+            <div class="cell" data-index="0"></div>
+            <div class="cell" data-index="1"></div>
+            <div class="cell" data-index="2"></div>
+            <div class="cell" data-index="3"></div>
+            <div class="cell" data-index="4"></div>
+            <div class="cell" data-index="5"></div>
+            <div class="cell" data-index="6"></div>
+            <div class="cell" data-index="7"></div>
+            <div class="cell" data-index="8"></div>
+        </div>
+
+        <button id="resetBtn">Reset Game</button>
+
+        <h3>Recent Games</h3>
+        <ul id="historyList"></ul>
+    </div>
+
+    <div class="modal hidden" id="winnerModal">
+        <div class="modal-content">
+            <h2 id="winnerText"></h2>
+            <button id="closeModalBtn">Close</button>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
