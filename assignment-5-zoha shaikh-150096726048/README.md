@@ -252,7 +252,7 @@ node_modules/
 
 ## 👨‍💻 Author
 
-**Mahek Yadav**
+**zoha shaikh**
 
 B.Tech CSE Student
 
