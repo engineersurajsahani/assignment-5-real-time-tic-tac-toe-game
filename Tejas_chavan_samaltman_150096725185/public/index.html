@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIC · TAC · TOE — Handheld Multiplayer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div class="console">
+
+    <!-- Console top plate -->
+    <div class="console-top">
+      <div class="brand">
+        <span class="brand-mark">TIC·TAC·TOE</span>
+        <span class="brand-sub">DUO — 2 PLAYER LINK</span>
+      </div>
+      <div class="status-lamp" id="status-lamp" title="connection status">
+        <span class="lamp-dot" id="lamp-dot"></span>
+        <span class="lamp-label" id="lamp-label">OFFLINE</span>
+      </div>
+    </div>
+
+    <!-- Screen bezel -->
+    <div class="screen-bezel">
+      <div class="screen" id="screen">
+        <div class="scanlines"></div>
+
+        <!-- ============ LOGIN VIEW ============ -->
+        <section class="view" id="login-view">
+          <p class="view-title">◆ INSERT NAME ◆</p>
+          <p class="view-hint">First player to join is X. Second is O.</p>
+
+          <form id="login-form" autocomplete="off">
+            <input type="text" id="username-input" maxlength="20" placeholder="PLAYER NAME" aria-label="Username" />
+            <button type="submit" class="btn btn-primary">PRESS START</button>
+          </form>
+
+          <p class="error-text" id="login-error" role="alert"></p>
+
+          <div class="players-preview">
+            <div class="slot" id="slot-x">
+              <span class="slot-symbol">X</span>
+              <span class="slot-name">waiting…</span>
+            </div>
+            <div class="slot" id="slot-o">
+              <span class="slot-symbol">O</span>
+              <span class="slot-name">waiting…</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ GAME VIEW ============ -->
+        <section class="view hidden" id="game-view">
+          <div class="hud">
+            <div class="hud-player" id="hud-x">
+              <span class="hud-symbol">X</span>
+              <span class="hud-name" id="hud-x-name">—</span>
+            </div>
+            <div class="hud-turn" id="hud-turn">turn: —</div>
+            <div class="hud-player" id="hud-o">
+              <span class="hud-symbol">O</span>
+              <span class="hud-name" id="hud-o-name">—</span>
+            </div>
+          </div>
+
+          <div class="board" id="board" aria-label="Tic tac toe board">
+            <button class="cell" data-index="0"></button>
+            <button class="cell" data-index="1"></button>
+            <button class="cell" data-index="2"></button>
+            <button class="cell" data-index="3"></button>
+            <button class="cell" data-index="4"></button>
+            <button class="cell" data-index="5"></button>
+            <button class="cell" data-index="6"></button>
+            <button class="cell" data-index="7"></button>
+            <button class="cell" data-index="8"></button>
+          </div>
+
+          <p class="move-feedback" id="move-feedback"></p>
+        </section>
+
+        <!-- ============ GAME OVER OVERLAY ============ -->
+        <section class="view hidden" id="gameover-view">
+          <p class="gameover-title" id="gameover-title">DRAW</p>
+          <p class="gameover-sub" id="gameover-sub"></p>
+          <button class="btn btn-primary" id="play-again-btn">PLAY AGAIN</button>
+        </section>
+
+        <!-- ============ HISTORY VIEW ============ -->
+        <section class="view hidden" id="history-view">
+          <p class="view-title">◆ MATCH LOG ◆</p>
+          <div class="history-list" id="history-list">
+            <p class="view-hint">No matches recorded yet.</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Console controls -->
+    <div class="controls">
+      <div class="dpad" aria-hidden="true">
+        <span class="dpad-up"></span>
+        <span class="dpad-down"></span>
+        <span class="dpad-left"></span>
+        <span class="dpad-right"></span>
+        <span class="dpad-center"></span>
+      </div>
+
+      <div class="ab-buttons">
+        <button class="round-btn round-btn-b" id="reset-btn" title="Reset game">B</button>
+        <button class="round-btn round-btn-a" id="history-btn" title="View history">A</button>
+      </div>
+    </div>
+
+    <div class="select-start">
+      <span class="pill-btn" id="active-players">0/2 PLAYERS ONLINE</span>
+    </div>
+
+    <div class="speaker" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <p class="footer-note">Real-time multiplayer over Socket.io · Match history saved to Supabase</p>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

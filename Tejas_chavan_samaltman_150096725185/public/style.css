@@ -1,0 +1,472 @@
+/* =========================================================================
+   TOKENS
+   Design concept: a handheld game console. The whole app is the console's
+   plastic shell; the game itself lives on its LCD "screen" complete with
+   scanlines and a dot-matrix glow, like a Game Boy running a two-player
+   link-cable match.
+   ========================================================================= */
+:root {
+  /* Shell (console plastic) */
+  --shell: #c9c4b6;
+  --shell-light: #e3ded0;
+  --shell-shadow: #8f8a7a;
+  --shell-deep: #5c584c;
+
+  /* LCD screen */
+  --lcd-lightest: #9bbc0f;
+  --lcd-light: #8bac0f;
+  --lcd-dark: #306230;
+  --lcd-darkest: #0f380f;
+
+  /* Accents */
+  --power-red: #c1392b;
+  --power-off: #6b3430;
+  --btn-a: #7a1f3d;
+  --btn-b: #7a1f3d;
+
+  --font-display: 'Press Start 2P', monospace;
+  --font-body: 'Space Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 0%, #4a4640 0%, #232019 70%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  font-family: var(--font-body);
+  color: var(--lcd-darkest);
+}
+
+button { font-family: inherit; cursor: pointer; }
+
+/* =========================================================================
+   CONSOLE SHELL
+   ========================================================================= */
+.console {
+  width: 100%;
+  max-width: 420px;
+  background: linear-gradient(160deg, var(--shell-light), var(--shell) 45%, var(--shell-shadow) 100%);
+  border-radius: 28px 28px 46px 46px;
+  padding: 22px 22px 30px;
+  box-shadow:
+    0 2px 0 rgba(255,255,255,0.4) inset,
+    0 -10px 22px rgba(0,0,0,0.25) inset,
+    0 24px 40px rgba(0,0,0,0.55);
+  position: relative;
+}
+
+.console-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px 14px;
+}
+
+.brand-mark {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--shell-deep);
+}
+
+.brand-sub {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--shell-shadow);
+  margin-top: 4px;
+}
+
+.status-lamp {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lamp-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--power-off);
+  box-shadow: 0 0 4px rgba(0,0,0,0.4) inset;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.lamp-dot.on {
+  background: var(--power-red);
+  box-shadow: 0 0 8px 2px rgba(193,57,43,0.8);
+}
+
+.lamp-label {
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: var(--shell-deep);
+}
+
+/* =========================================================================
+   SCREEN
+   ========================================================================= */
+.screen-bezel {
+  background: var(--shell-deep);
+  border-radius: 10px;
+  padding: 18px 16px 22px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.35) inset;
+}
+
+.screen {
+  position: relative;
+  background: var(--lcd-lightest);
+  border-radius: 4px;
+  min-height: 380px;
+  padding: 20px 16px;
+  overflow: hidden;
+  box-shadow: 0 0 0 3px var(--lcd-dark) inset, 0 4px 10px rgba(0,0,0,0.4) inset;
+  display: flex;
+  flex-direction: column;
+}
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(15,56,32,0.08) 0px,
+    rgba(15,56,32,0.08) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: multiply;
+}
+
+.view { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; }
+.view.hidden { display: none; }
+
+.view-title {
+  font-family: var(--font-display);
+  font-size: 12px;
+  text-align: center;
+  color: var(--lcd-darkest);
+  letter-spacing: 1px;
+  margin: 4px 0 10px;
+}
+
+.view-hint {
+  font-size: 11px;
+  text-align: center;
+  color: var(--lcd-dark);
+  margin: 0 0 16px;
+  line-height: 1.5;
+}
+
+/* --- Login view --- */
+#login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+#username-input {
+  width: 100%;
+  max-width: 260px;
+  padding: 10px 12px;
+  background: var(--lcd-light);
+  border: 2px solid var(--lcd-darkest);
+  border-radius: 3px;
+  color: var(--lcd-darkest);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+#username-input::placeholder { color: var(--lcd-dark); opacity: 0.8; }
+#username-input:focus {
+  outline: 3px solid var(--power-red);
+  outline-offset: 1px;
+}
+
+.btn {
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 20px;
+  color: var(--lcd-lightest);
+  background: var(--lcd-darkest);
+  box-shadow: 0 3px 0 #06210f;
+}
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #06210f; }
+.btn-primary { width: 100%; max-width: 260px; }
+
+.error-text {
+  min-height: 14px;
+  font-size: 10px;
+  color: var(--power-red);
+  text-align: center;
+  margin: 10px 0 0;
+  letter-spacing: 0.5px;
+}
+
+.players-preview {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.slot {
+  flex: 1;
+  border: 2px dashed var(--lcd-dark);
+  border-radius: 4px;
+  padding: 10px 6px;
+  text-align: center;
+}
+
+.slot-symbol {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--lcd-darkest);
+}
+
+.slot-name {
+  display: block;
+  margin-top: 4px;
+  font-size: 9px;
+  color: var(--lcd-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  word-break: break-all;
+}
+
+.slot.filled { border-style: solid; background: rgba(15,56,32,0.08); }
+
+/* --- Game view --- */
+.hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.hud-player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 70px;
+  padding: 6px 4px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.hud-player.active { background: rgba(15,56,32,0.12); }
+
+.hud-symbol { font-family: var(--font-display); font-size: 16px; }
+.hud-name { font-size: 9px; letter-spacing: 0.5px; text-transform: uppercase; max-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.hud-turn {
+  font-family: var(--font-display);
+  font-size: 8px;
+  letter-spacing: 1px;
+  text-align: center;
+  color: var(--lcd-dark);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  aspect-ratio: 1 / 1;
+  background: var(--lcd-darkest);
+  padding: 6px;
+  border-radius: 4px;
+}
+
+.cell {
+  background: var(--lcd-light);
+  border: none;
+  border-radius: 2px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--lcd-darkest);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.cell:not(:disabled):hover { background: var(--lcd-lightest); }
+.cell:disabled { cursor: default; }
+
+.cell.win {
+  background: var(--power-red);
+  color: var(--lcd-lightest);
+}
+
+.move-feedback {
+  min-height: 14px;
+  font-size: 10px;
+  text-align: center;
+  color: var(--power-red);
+  margin: 12px 0 0;
+}
+
+/* --- Game over view --- */
+#gameover-view {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.gameover-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--lcd-darkest);
+}
+
+.gameover-sub {
+  font-size: 11px;
+  color: var(--lcd-dark);
+  margin: 0 0 6px;
+}
+
+/* --- History view --- */
+.history-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-entry {
+  border: 1px solid var(--lcd-dark);
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: 10px;
+  line-height: 1.6;
+  background: rgba(15,56,32,0.06);
+}
+
+.history-entry b { color: var(--lcd-darkest); }
+
+/* =========================================================================
+   CONTROLS
+   ========================================================================= */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 10px 6px;
+}
+
+.dpad {
+  position: relative;
+  width: 74px;
+  height: 74px;
+}
+
+.dpad-up, .dpad-down, .dpad-left, .dpad-right {
+  position: absolute;
+  background: linear-gradient(160deg, #4a4640, #232019);
+  box-shadow: 0 2px 3px rgba(0,0,0,0.5);
+}
+.dpad-up, .dpad-down { width: 24px; height: 28px; left: 25px; border-radius: 3px; }
+.dpad-up { top: 0; }
+.dpad-down { bottom: 0; }
+.dpad-left, .dpad-right { width: 28px; height: 24px; top: 25px; border-radius: 3px; }
+.dpad-left { left: 0; }
+.dpad-right { right: 0; }
+.dpad-center {
+  position: absolute;
+  width: 24px; height: 24px;
+  top: 25px; left: 25px;
+  background: #2c2822;
+  border-radius: 2px;
+}
+
+.ab-buttons {
+  display: flex;
+  gap: 14px;
+  align-items: flex-end;
+  transform: rotate(-18deg);
+}
+
+.round-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  font-family: var(--font-display);
+  font-size: 12px;
+  color: #f0d9c8;
+  background: radial-gradient(circle at 35% 30%, #9b2f52, var(--btn-a) 70%);
+  box-shadow: 0 4px 0 #4a1027, 0 6px 8px rgba(0,0,0,0.4);
+}
+.round-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #4a1027; }
+.round-btn-b { margin-bottom: 12px; }
+
+.select-start {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0 4px;
+}
+
+.pill-btn {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--shell-deep);
+  background: var(--shell-shadow);
+  padding: 6px 14px;
+  border-radius: 10px;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.2) inset;
+}
+
+.speaker {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  padding: 14px 20px 0;
+}
+.speaker span {
+  width: 6px;
+  height: 22px;
+  background: var(--shell-shadow);
+  border-radius: 3px;
+  transform: skewX(-15deg);
+}
+
+.footer-note {
+  color: #9a9488;
+  font-size: 11px;
+  margin-top: 18px;
+  text-align: center;
+  max-width: 400px;
+}
+
+/* =========================================================================
+   RESPONSIVE
+   ========================================================================= */
+@media (max-width: 480px) {
+  .console { max-width: 100%; padding: 16px 14px 22px; }
+  .screen { min-height: 340px; padding: 16px 12px; }
+  .cell { font-size: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
